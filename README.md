@@ -1,6 +1,6 @@
-# swap. (SwapCampus)
+# dibs. (working name for SwapCampus)
 
-**Your campus is your inventory.** SwapCampus is an AI-powered, campus-only network where verified students **swap** things they no longer use and **borrow** everyday essentials for about a dollar from someone a few minutes away.
+**Good things go around.** dibs. is an AI-powered, campus-only network where verified students **swap** things they no longer use and **borrow** everyday essentials for about a dollar from someone a few minutes away.
 
 > Hackathon MVP. Payments, email verification and membership are **simulated** and labelled that way in the app. AI features call Claude when an API key is set. Otherwise the app falls back to labelled, deterministic matching and never presents mock output as AI.
 
@@ -18,8 +18,8 @@
 
 - Registration, browsing, listing, AI discovery and **swapping are free**.
 - Borrowing: lender sets the fee (AI suggests one); non-Plus borrowers pay a **$0.49 platform fee** per completed loan.
-- **Plus ($1.99/mo)** waives the platform fee. Lender fees are never waived.
-- First completed lend earns **one free month of Plus**. We reward contribution, not listings.
+- **Dibs Club ($1.99/mo)** waives the platform fee. Lender fees are never waived.
+- First completed lend earns **one free month of Dibs Club**. We reward contribution, not listings.
 - Pricing rule (transparent, editable): `fee = 2.5% × value × √days`, **$1 minimum**, max 20% of value, rounded up to $0.25.
 
 All prices are working assumptions to validate, not commitments.

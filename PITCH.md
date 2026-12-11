@@ -1,41 +1,64 @@
-# SwapCampus: pitch notes
+# dibs.: pitch playbook (TETR New York Hacks)
+
+**Format:** 3-minute pitch, which includes a demo video of up to 60 seconds, then 4 minutes of Q&A.
+**Rubric:** Theme fit & impact 30% · Execution 30% · Originality 20% · Pitch & Q&A 20%.
 
 ## One-liner
-**Your campus is your inventory.** Students swap what they don't use and borrow what they need for about $1, from a verified student a few minutes away. AI does the listing, matching and coordinating.
+**Need it? Call dibs.** A campus-only network where verified students swap what they don't use and borrow what they need for about a dollar. AI writes the listing, finds the match, and even finds 3-way swaps.
 
-## The wedge: Swap Circles
-Swapping has always failed on one problem: *I want your thing, but you don't want mine.* Our engine finds **3-way loops** across a campus (Maya's lamp → Priya, Priya's headphones → Jordan, Jordan's textbook → Maya). Three people, zero money, everyone wins. Facebook Marketplace and GroupMe can't do this because they don't know what people *want*. We do.
+---
 
-Borrowing ($1 loans) is the everyday habit that keeps students opening the app. Swapping is the reason they tell friends.
+## 3-minute script (timed)
 
-## Deck outline (7 slides)
-1. **Problem.** Students buy things they need for a day (an iron, a calculator, a charger) while the dorm next door has three idle ones. Group chats don't scale and you can't trust a stranger on Marketplace.
-2. **Solution.** Campus-only, `.edu`-verified. *Ask* ("my shirt is wrinkled, interview tomorrow") → swipe → meet at a public spot.
-3. **Differentiator: Swap Circles.** Show the 3-way diagram.
-4. **Live demo.** See the README demo script.
-5. **Business model.** Free to join, list and swap. $0.49 platform fee per loan, or Plus at $1.99/mo with no platform fees. Lenders keep 100% of their fee. Campus wallet top-ups cut card fees on $1 transactions. First lend earns a free month of Plus.
-6. **Trust & safety.** Verified students, public meetup spots, two-sided handover/return, ratings, overdue → borrowing paused, $50 item cap, no protection promises until we've validated them.
-7. **Go-to-market.** Adelphi first → the Garden City cluster (Hofstra, Molloy, Nassau CC) → move-in/move-out weeks as launch moments. Ask: pilot with one residence hall.
+**0:00–0:30 · Problem (Theme fit, 30%)**
+> "Last week a friend of ours had an interview at 9 a.m. and a wrinkled shirt. She bought a $25 iron she's used once. Two doors down there were three irons sitting in closets. Every student lives this: we buy things we need for a day, we have no storage, and we're broke. Group chats don't scale, and Marketplace is strangers and selling."
 
-## Tailoring to the judges
-*(Public info about the judges was thin. Confirm names and roles before relying on these.)*
+**0:30–1:30 · Demo video (60 sec, Execution 30%)**. Shot list below.
 
-**Payments / fintech judge (senior director at Amex, as described to us)**
-- Lead with **membership economics**: Plus is a membership that waives fees, like a card annual fee that pays for itself. Breakeven is about 4 loans a month.
-- Show you understand **micro-payment costs**: card fees (~30¢ + 2.9%) would eat a $1.49 charge, so we use a **stored-value campus wallet** (top up $10 once). It's simulated in the MVP.
-- **Trust and risk**: $50 cap now, refundable deposits or card holds for higher-value items later, and we don't promise insurance before it's funded and legal.
-- **Customer acquisition angle**: students are the hardest, most valuable first-relationship segment. A trusted campus marketplace is a channel to them.
+**1:30–2:10 · What's new (Originality, 20%)**
+> "Two things nobody else does. First, you *ask* instead of search: 'my shirt is wrinkled' finds an iron *or* a steamer. Second, **Swap Circles**. Direct swaps fail because I want your book but you don't want my lamp. Our engine finds 3-way loops, so three students each get what they want, for free. That's our wedge: swaps bring people in, and $1 loans bring them back every week."
 
-**Skills / learning judge (Skillcraft)**
-- Emphasize **AI that removes real effort**, not a chatbot bolted on: photo → listing, plain-language needs → matches, Swap Circles.
-- Show **engineering judgment**: eligibility filtering happens *before* AI ranking; model output is validated so the AI can't invent inventory; every simulated piece is labelled; a deterministic fallback keeps the demo alive.
-- Shipped in a few hours by two people. Show the repo, README and clean structure.
+**2:10–2:40 · Business + trust**
+> "Joining, listing and swapping are free. Loans are about $1, set by the lender with an AI suggestion, plus a 49¢ platform fee. Dibs Club at $1.99 a month removes it. Lenders keep 100%. A campus wallet means one card charge instead of fees eating every dollar. Trust: .edu verification, public meetup spots, both sides confirm handover and return, an overdue loan pauses your borrowing, items are capped at $50, and we don't promise insurance we haven't funded."
 
-## Likely questions and answers
-- **"Why would a lender walk across campus for $1?"** Most lenders aren't in it for the dollar. They're clearing clutter (swaps), earning free Plus, and building a reputation. We match within the same hall or nearby spots first. We'll measure lender response time from week one.
-- **"What if something isn't returned?"** Verified identity, ratings, borrowing paused while a loan is overdue, $50 cap, condition logged at handover. Deposits come later for higher-value items.
-- **"How do you make money?"** Platform fees on loans plus Plus memberships. Honestly, early revenue is small. The asset is a verified, high-frequency student network. Next we'd validate willingness to pay and repeat usage.
-- **"Why not Facebook Marketplace?"** It's not verified, it's not local enough, it's built for selling, and it can't do multi-party swaps.
+**2:40–3:00 · Close**
+> "We built all of this today: live, on GitHub, real Claude AI with honest fallbacks. Next: pilot one Adelphi residence hall and measure time-to-match and whether lenders actually lend. Good things go around."
 
-## Metrics we'd track
-Time to match · request → completed rate · repeat borrow rate · active lenders per 100 students · circle completion rate · Plus conversion.
+## 60-second demo video shot list (screen-record on a phone-sized window)
+1. (0–8s) Landing → tap **Maya**. "Need it? Call dibs."
+2. (8–20s) Tap *"interview tomorrow, shirt is wrinkled"* → iron + steamer cards with ✦ reasons → swipe right → **$1.00 + $0.49 = $1.49** → Send.
+3. (20–35s) *Switch to Jordan* → Accept → meetup auto-suggested at a public spot → confirm on both sides → handover → **Confirm return** → toast: "earned a free month of Dibs Club".
+4. (35–50s) **Swap tab** as Maya → the **3-way Swap Circle** diagram → Propose. (Hold on the diagram for 3 seconds; it's the money shot.)
+5. (50–60s) **Share something** → photo of a real object → Claude drafts title, value and fee → Publish.
+
+Before recording: **Me → Reset demo data**, and make sure the AI key is set so the green "✦ Ranked by Claude" tag shows.
+
+---
+
+## Judges
+
+### David Shacklette (Skillcraft)
+Public bio ([ASU+GSV](https://www.asugsvsummit.com/speakers/david-shacklette)): founding Product Manager of the **Harvard Skills Lab** (performance-based assessments of durable skills), earlier launched **Fortune's education vertical**, and has a **Stanford MS in Symbolic Systems**. Read: product-and-evidence person, education-native, knows AI.
+- Talk like PMs. Name the **one metric** for the pilot (completed exchanges per active user per week) and how you'd test the riskiest assumption (*will lenders lend for $1?*) in week one.
+- Show **product decisions and trade-offs**, not features: why AI ranks only pre-filtered inventory, why we label simulations, why a $1 minimum fee.
+- Separate **evidence from assumptions**: "prices are hypotheses; here's how we'd validate them." He builds assessments; he'll respect measurement.
+- Bonus edtech angle: textbooks and calculators are the highest-need items, and reliable access to them is an equity issue for students.
+
+### Amex judge (senior director, as described to us; we couldn't verify the name)
+- Frame Dibs Club as **membership economics**: pays for itself at about 4 loans a month, the same logic as a premium card fee.
+- **Micro-payments:** card fees (~30¢ + 2.9%) would eat a $1.49 charge, so we use stored value / wallet top-ups.
+- **Risk:** $50 cap, overdue lockout, deposits or authorization holds later for higher-value items.
+- **Why they'd care:** students are the most valuable first-relationship segment, and a trusted campus network is a channel to them.
+
+---
+
+## Q&A prep (4 minutes, so keep answers to about 20 seconds)
+- **"Why would someone lend for $1?"** Most lenders aren't in it for the dollar. They're clearing clutter through swaps, earning a free Dibs Club month, and building a reputation. We match by same hall or saved meetup spots to keep it a two-minute walk. It's our riskiest assumption, so it's metric #1 in the pilot.
+- **"What stops theft?"** Verified .edu identity (they can't vanish), ratings, a borrowing lockout while overdue, the $50 cap, and condition logged at handover. Deposits come later for higher-value items.
+- **"How do you make money?"** The 49¢ platform fee and Dibs Club. Early revenue is small on purpose; the asset is a verified, high-frequency student network. Later: campus partnerships and move-in/move-out events.
+- **"Why not Marketplace or GroupMe?"** They're unverified, not local enough, built for selling, and they can't do multi-party swaps.
+- **"What did you actually build today?"** The full app: AI search, AI photo listing, swipe deck, loan and swap state machines, Swap Circles, wallet and membership simulation, ratings and the overdue lockout. It's deployed, and the GitHub history shows it was built today.
+- **"Is the AI real?"** Yes. Claude runs server-side for search and photo listing. If it's down, the app says so and uses keyword matching. We never fake AI.
+
+## Metrics for the pilot
+Time to match · request → completed rate · repeat borrows per user per month · lenders per 100 students · circle completion rate · Dibs Club conversion.

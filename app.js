@@ -25,7 +25,7 @@
   const CATEGORIES = ["Dorm essentials", "Textbooks", "Electronics", "Other"];
   const PROHIBITED = /(weapon|gun|knife|alcohol|vape|drug|prescription|medicine|candle|hot ?plate|space heater|firework|lighter)/i;
 
-  const COLORS = ["#1f6feb", "#7c3aed", "#0f766e", "#c2410c", "#be185d", "#4d7c0f"];
+  const COLORS = ["#A51E3A", "#6b7a2e", "#39252B", "#c2566b", "#8a5a44", "#4d7c0f"];
 
   function seed() {
     const users = [
@@ -260,14 +260,14 @@
           }
         }
         break;
-      case "overdue": ex.overdue = true; user(ex.requester).restricted = true; log("Deadline passed. Borrowing paused for borrower until resolved"); break;
+      case "overdue": ex.overdue = true; user(ex.requester).restricted = true; log("Return deadline passed. The borrower cannot borrow again until this item is returned"); break;
       case "return":
         ex.status = "completed"; ex.overdue = false; reserve([ex.item], "available");
         const b = user(ex.requester);
         b.restricted = S.exchanges.some((o) => o.id !== ex.id && o.requester === b.id && o.overdue && o.status === "active");
-        log("Return confirmed by owner (condition: Good). Item available again");
+        log("Good things come back. Return confirmed by owner (condition: Good)");
         const owner = user(ex.owner);
-        if (!owner.rewardUsed) { owner.rewardUsed = true; owner.plus = true; owner.plusFree = true; log(owner.name + " earned a free month of Plus for their first lend 🎉"); toast(owner.name + " earned 1 free month of Plus"); }
+        if (!owner.rewardUsed) { owner.rewardUsed = true; owner.plus = true; owner.plusFree = true; log(owner.name + " earned a free month of Dibs Club for their first lend 🍒"); toast(owner.name + " earned 1 free month of Dibs Club"); }
         break;
       case "report": ex.disputed = true; log("Issue reported by " + u.name + ". Support will follow up (AI does not adjudicate)"); break;
     }
@@ -286,10 +286,10 @@
     const pendingForMe = S.exchanges.filter((e) => needsMyAction(e)).length;
     app.innerHTML = `
       <div class="top">
-        <div><div class="wordmark">swap<span>.</span></div><div class="campus-pill">📍 ${esc(CAMPUSES[u.campus].short)} · Garden City cluster</div></div>
+        <div><div class="wordmark">dibs.</div><div class="campus-pill">📍 ${esc(CAMPUSES[u.campus].short)} · Garden City cluster</div></div>
         <div class="who">
           <select class="switcher" data-change="switchUser" aria-label="Switch demo user">
-            ${S.users.filter((x) => x.campus !== "distant").map((x) => `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${esc(x.name.split(" ")[0])}${x.plus ? " ⭐" : ""}</option>`).join("")}
+            ${S.users.filter((x) => x.campus !== "distant").map((x) => `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${esc(x.name.split(" ")[0])}${x.plus ? " 🍒" : ""}</option>`).join("")}
           </select>
           ${avatar(u)}
         </div>
@@ -320,14 +320,14 @@
 
   function landing() {
     return `<div class="landing">
-      <div class="top"><div class="wordmark">swap<span>.</span></div><span class="campus-pill">Campus-only · Verified students</span></div>
-      <h1>Your campus is your inventory.</h1>
-      <p class="pitch">Swap what you don't use. Borrow what you need for a dollar, from a verified student a few minutes away.</p>
+      <div class="top"><div class="wordmark">dibs.</div><span class="campus-pill">Campus-only · Verified students</span></div>
+      <div class="hero-head"><h1>Good things go around.</h1><img class="mascot" src="assets/dibby.jpg" alt="Dibby the capybara, the dibs. mascot" /></div>
+      <p class="pitch">Swap what you don't use. Borrow what you need for about a dollar, from a verified student a few minutes away. Need it? Call dibs.</p>
       <div class="benefits">
         <div class="benefit"><b>⇄</b><div><h3>Swap Circles</h3><div class="small muted">AI finds 3-way swaps when a straight trade doesn't exist. Swapping is always free.</div></div></div>
         <div class="benefit"><b>✦</b><div><h3>Ask, don't search</h3><div class="small muted">"My shirt is wrinkled and I have an interview" finds an iron or steamer nearby.</div></div></div>
         <div class="benefit"><b>✓</b><div><h3>Trust built in</h3><div class="small muted">.edu-verified, public meetup spots, ratings, return tracking. Items capped at $50.</div></div></div>
-        <div class="benefit"><b>$</b><div><h3>Honest pricing</h3><div class="small muted">Borrow from $1 + $0.49 platform fee. Plus ($1.99/mo) waives the platform fee. No listing required to join.</div></div></div>
+        <div class="benefit"><b>$</b><div><h3>Honest pricing</h3><div class="small muted">Borrow from $1 + $0.49 platform fee. Dibs Club ($1.99/mo) waives it. No listing required to join.</div></div></div>
       </div>
       <h2>Join your campus</h2>
       <label class="field"><span>Campus</span><select id="j-campus"><option value="adelphi">Adelphi University · Garden City</option></select></label>
@@ -336,7 +336,7 @@
       <p class="tiny muted">Demo: verification is simulated. In production we send a one-time code to the campus email domain.</p>
       <h2>Or jump into the demo</h2>
       <div class="list">
-        ${S.users.filter((u) => u.campus !== "distant").map((u) => `<button class="item-row" style="text-align:left" data-action="signin" data-id="${u.id}">${avatar(u, 44)}<div><h3>${esc(u.name)} ${u.plus ? "⭐" : ""}</h3><div class="small muted">${esc(CAMPUSES[u.campus].name)} · verified ✓</div></div></button>`).join("")}
+        ${S.users.filter((u) => u.campus !== "distant").map((u) => `<button class="item-row" style="text-align:left" data-action="signin" data-id="${u.id}">${avatar(u, 44)}<div><h3>${esc(u.name)} ${u.plus ? "🍒" : ""}</h3><div class="small muted">${esc(CAMPUSES[u.campus].name)} · verified ✓</div></div></button>`).join("")}
       </div>
     </div>`;
   }
@@ -344,16 +344,16 @@
   function homeView() {
     const u = me();
     return `
-      <h1>What do you need?</h1>
+      <div class="hero-head"><h1>Need it?<br/>Call dibs.</h1><img class="mascot sm" src="assets/dibby-search.jpg" alt="" /></div>
       <form class="need-box" data-submit="search">
-        <input id="need" placeholder="e.g. my shirt is wrinkled and I have an interview" value="${esc(deck.title)}" autocomplete="off" />
+        <input id="need" placeholder="What do you need?" value="${esc(deck.title)}" autocomplete="off" />
         <button class="btn accent" ${searching ? "disabled" : ""}>${searching ? '<span class="spinner"></span>' : "Find"}</button>
       </form>
       <div class="chips">
         ${["I have an interview tomorrow and my shirt is wrinkled", "laptop dying before my 2pm class", "need a calculator for my stats exam"].map((q) => `<button class="chip" data-action="quick" data-q="${esc(q)}">${esc(q)}</button>`).join("")}
       </div>
       ${deck.items.length || deck.searched ? resultsBlock() : ""}
-      <button class="have" data-action="list"><div class="icon">📷</div><div><h3>I have something</h3><div class="small muted">Snap a photo. AI writes the listing and suggests a fair price in under 30 seconds.</div></div></button>
+      <button class="have" data-action="list"><div class="icon">📷</div><div><h3>Share something</h3><div class="small muted">Snap it. Share it. AI writes the listing and suggests a fair price in under 30 seconds.</div></div></button>
       ${(() => { const c = findCircles(u.id).find((x) => x.kind === "circle"); return c ? `<div class="hero-circle"><h3>✨ A 3-way swap is waiting for you</h3><p class="small">Nobody has a direct trade for your stuff, but a Swap Circle works.</p><button class="btn" style="background:#fff;color:#111" data-action="tab" data-id="swap">See my Swap Circle</button></div>` : ""; })()}
     `;
   }
@@ -369,7 +369,7 @@
 
   function discoverView() {
     if (!deck.discover) { deck = { items: eligibleItems(me()).map((i) => ({ id: i.id })), idx: 0, discover: true, title: "" }; }
-    return `<h1>Discover</h1><p class="muted small">Swipe right to request, left to skip. Only available items from verified students in your campus cluster.</p>${deckHtml()}`;
+    return `<h1>Discover</h1><p class="muted small">Swipe right to call dibs, left to skip. Only available items from verified students in your campus cluster.</p>${deckHtml()}`;
   }
 
   function deckHtml() {
@@ -379,7 +379,7 @@
       const it = itemById(m.id); const o = user(it.owner); const top = i === arr.length - 1;
       const r = ratingOf(o.id);
       return `<div class="card ${top ? "top" : "behind"}" data-id="${it.id}">
-        <div class="stamp yes">${it.mode === "swap" ? "OFFER" : "REQUEST"}</div><div class="stamp no">SKIP</div>
+        <div class="stamp yes">DIBS!</div><div class="stamp no">SKIP</div>
         <div class="img" ${imgStyle(it)}>${imgInner(it)}</div>
         <div class="body">
           <div class="spread"><h3 style="font-size:20px">${esc(it.title)}</h3><strong>${it.mode === "swap" ? "Free swap" : money(it.fee)}</strong></div>
@@ -462,7 +462,7 @@
     } else {
       const it = itemById(e.item); const other = user(e.requester === S.me ? e.owner : e.requester);
       title = (e.type === "loan" ? "Borrow · " : "Swap · ") + it.title;
-      sub = e.type === "loan" ? `${e.requester === S.me ? "From" : "To"} ${other.name} · ${durationLabel(e.hours)} · ${money(e.fee)} lender fee${e.platformFee ? " + " + money(e.platformFee) + " platform" : " (Plus: no platform fee)"}`
+      sub = e.type === "loan" ? `${e.requester === S.me ? "From" : "To"} ${other.name} · ${durationLabel(e.hours)} · ${money(e.fee)} lender fee${e.platformFee ? " + " + money(e.platformFee) + " platform" : " (Dibs Club: no platform fee)"}`
         : `${e.requester === S.me ? "With" : "From"} ${other.name} · your ${esc(itemById(e.requester === S.me ? e.offered : e.item).title)} for their ${esc(itemById(e.requester === S.me ? e.item : e.offered).title)}`;
     }
     const thumbItem = itemById(e.item || e.legs[0].item);
@@ -505,10 +505,10 @@
     return `<div class="row" style="margin-top:24px;flex:none">${avatar(u, 64)}<div><h2 style="margin:0">${esc(u.name)}</h2><div class="small muted">${esc(CAMPUSES[u.campus].name)} · ✓ verified · ${r ? "★ " + r : "no ratings yet"}</div></div></div>
       <div class="price"><div class="spread"><b>Campus wallet</b><b>${money(u.wallet)}</b></div><div class="tiny muted">Top up once, borrow many times. One card charge instead of a fee on every $1 loan. <span class="tag sim">Simulated</span></div>
         <button class="btn ghost" style="margin-top:10px" data-action="topup">+ Add $10</button></div>
-      <div class="price"><div class="spread"><b>SwapCampus Plus ${u.plus ? "⭐" : ""}</b><span>${money(PLUS_PRICE)}/mo</span></div>
+      <div class="price"><div class="spread"><b>Dibs Club ${u.plus ? "🍒" : ""}</b><span>${money(PLUS_PRICE)}/mo</span></div>
         <div class="tiny muted">Waives the $0.49 platform fee on every loan. Lenders still get their full fee. ${u.plusFree ? "<b>Free month earned by lending.</b>" : ""}</div>
-        <button class="btn ${u.plus ? "ghost" : "accent"}" style="margin-top:10px" data-action="togglePlus">${u.plus ? "Cancel Plus (demo)" : "Try Plus (simulated)"}</button></div>
-      <div class="banner good">Lend once, get a month of Plus free. ${u.rewardUsed ? "✓ Earned" : "Not earned yet"} · ${lent} completed lend${lent === 1 ? "" : "s"}</div>
+        <button class="btn ${u.plus ? "ghost" : "accent"}" style="margin-top:10px" data-action="togglePlus">${u.plus ? "Leave Dibs Club (demo)" : "Join Dibs Club (simulated)"}</button></div>
+      <div class="banner good">Lend once, get a month of Dibs Club free. ${u.rewardUsed ? "✓ Earned" : "Not earned yet"} · ${lent} completed lend${lent === 1 ? "" : "s"}</div>
       <h2>My listings</h2><div class="list">${listings.map(itemRow).join("") || '<div class="small muted">No listings. That\'s fine, you can still borrow.</div>'}</div>
       <h2>Saved requests</h2><div class="list">${S.needs.filter((n) => n.user === u.id).map((n) => `<div class="item-row"><div class="thumb">🔎</div><div>${esc(n.text)}<div class="tiny muted">Open</div></div></div>`).join("") || '<div class="small muted">None</div>'}</div>
       <button class="btn ghost block" style="margin-top:28px" data-action="reset">Reset demo data</button>
@@ -546,14 +546,14 @@
     const u = me(); const fee = it.fee && hours === it.hours ? it.fee : suggestFee(it.value, hours); const pf = platformFeeFor(u);
     return `<div class="price">
       <div class="spread"><span>Lender fee (${durationLabel(hours)})</span><span>${money(fee)}</span></div>
-      <div class="spread"><span>Platform fee ${u.plus ? '<span class="tag ai">Plus</span>' : ""}</span><span>${u.plus ? "<s>$0.49</s> $0.00" : money(pf)}</span></div>
+      <div class="spread"><span>Platform fee ${u.plus ? '<span class="tag ai">Dibs Club</span>' : ""}</span><span>${u.plus ? "<s>$0.49</s> $0.00" : money(pf)}</span></div>
       <div class="spread total"><span>Total</span><span>${money(fee + pf)}</span></div>
-      ${u.plus ? "" : `<div class="tiny muted">Borrow 5+ times a month? Plus (${money(PLUS_PRICE)}/mo) waives the platform fee.</div>`}
+      ${u.plus ? "" : `<div class="tiny muted">Borrow 5+ times a month? Dibs Club (${money(PLUS_PRICE)}/mo) waives the platform fee. Swaps are always free.</div>`}
     </div>`;
   }
 
   function openListing() {
-    sheet(`<h2 style="margin-top:0">I have something</h2>
+    sheet(`<h2 style="margin-top:0">Snap it. Share it.</h2>
       <label class="photo-drop" id="drop"><input type="file" accept="image/*" capture="environment" id="photo" hidden /><div>📷<br/><b>Take or upload a photo</b><br/><span class="small">AI drafts the listing. You confirm everything.</span></div></label>
       <div id="listing-form"></div>
       <button class="btn ghost block" style="margin-top:8px" data-action="manualListing">Skip AI. Fill it in myself</button>`);
@@ -615,7 +615,7 @@
     if (mode === "borrow" && !(fee > 0)) return toast("Enter a fee");
     S.items.unshift({ id: uid("i"), owner: S.me, emoji: "📦", photo: f._photo || null, title, category: $("#l-cat").value, description: $("#l-desc").value.trim(),
       condition: $("#l-cond").value, value: val, mode, fee, hours: mode === "swap" ? 0 : hours, status: "available", aiListed: !!f._ai, tags: [] });
-    save(); closeSheet(); toast("Published to your campus ✓"); render();
+    save(); closeSheet(); toast("Shared with your campus. Good things go around 🍒"); render();
   }
   function downscale(file, max) {
     return new Promise((res, rej) => {
@@ -678,7 +678,7 @@
         save(); closeSheet(); toast("Thanks! Rating saved"); render(); break;
       }
       case "topup": me().wallet += 1000; save(); toast("Added $10 (simulated)"); render(); break;
-      case "togglePlus": { const u = me(); u.plus = !u.plus; if (!u.plus) u.plusFree = false; save(); toast(u.plus ? "Plus on (simulated). Platform fees waived" : "Plus cancelled"); render(); break; }
+      case "togglePlus": { const u = me(); u.plus = !u.plus; if (!u.plus) u.plusFree = false; save(); toast(u.plus ? "Welcome to Dibs Club (simulated). Platform fees waived" : "Left Dibs Club"); render(); break; }
       case "reset": if (confirm("Reset all demo data?")) { S = seed(); save(); deck = { items: [], idx: 0 }; tab = "home"; render(); } break;
       case "signout": S.me = null; save(); render(); break;
     }
