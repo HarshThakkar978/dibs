@@ -279,31 +279,69 @@
   let deck = { items: [], idx: 0, title: "", source: "", interpretation: "" };
   let searching = false;
 
+  // ---------- Icons (line style, 24px grid) ----------
+  const ICON = {
+    home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+    swap: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+    sparkle: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+    star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+    shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    calculator: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
+    cup: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+    book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    lamp: '<path d="M8 2h8l4 10H4L8 2Z"/><path d="M12 12v6"/><path d="M8 22v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2H8Z"/>',
+    headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    battery: '<rect width="16" height="10" x="2" y="7" rx="2"/><path d="M22 11v2"/><path d="M6 11v2"/>',
+    box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  };
+  const ico = (n, size = 20, cls = "") => `<svg class="ico ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n] || ICON.box}</svg>`;
+  const ITEM_ICON = { i1: "shirt", i2: "plug", i3: "calculator", i4: "cup", i5: "book", i6: "lamp", i7: "headphones", i8: "shirt", i9: "battery", i10: "shirt" };
+  const CAT_ICON = { "Dorm essentials": "lamp", Textbooks: "book", Electronics: "plug", Other: "box" };
+  function itemIcon(it) { return ITEM_ICON[it.id] || CAT_ICON[it.category] || "box"; }
+  function media(it, size) { return it.photo ? "" : ico(itemIcon(it), size, "item-ico"); }
+  const first = (u) => u.name.split(" ")[0];
+
   function render() {
     const app = $("#app");
     if (!S.me) { app.innerHTML = landing(); return; }
     const u = me();
     const pendingForMe = S.exchanges.filter((e) => needsMyAction(e)).length;
     app.innerHTML = `
-      <div class="top">
-        <div><img class="logo" src="assets/logo-peek.png" alt="dibs." /><div class="campus-pill">📍 ${esc(CAMPUSES[u.campus].short)} · Garden City cluster</div></div>
+      <header class="top">
+        <img class="logo" src="assets/logo-peek.png" alt="dibs." />
         <div class="who">
-          <select class="switcher" data-change="switchUser" aria-label="Switch demo user">
-            ${S.users.filter((x) => x.campus !== "distant").map((x) => `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${esc(x.name.split(" ")[0])}${x.plus ? " 🍒" : ""}</option>`).join("")}
-          </select>
-          ${avatar(u)}
+          <span class="campus-pill">${ico("pin", 14)} ${esc(CAMPUSES[u.campus].short)}</span>
+          <label class="switch">${avatar(u, 32)}
+            <select class="switcher" data-change="switchUser" aria-label="Switch demo user">
+              ${S.users.filter((x) => x.campus !== "distant").map((x) => `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}
+            </select>
+          </label>
         </div>
-      </div>
-      ${u.restricted ? `<div class="banner warn">⏰ You have an overdue loan. New borrowing is paused until it's returned. Returns and reports still work.</div>` : ""}
+      </header>
+      ${u.restricted ? `<div class="banner warn">Borrowing is paused until your overdue item is returned.</div>` : ""}
       <main class="page page-${tab}">${({ home: homeView, discover: discoverView, swap: swapView, exchanges: exchangesView, me: meView }[tab])()}</main>
       <nav class="tabs"><div class="inner">
-        ${tabBtn("home", "⌂", "Home")}${tabBtn("discover", "◎", "Discover")}${tabBtn("swap", "⇄", "Swap")}
-        ${tabBtn("exchanges", "☰", "Exchanges", pendingForMe)}${tabBtn("me", "☺", "Me")}
+        ${tabBtn("home", "home", "Home")}${tabBtn("discover", "compass", "Discover")}${tabBtn("swap", "swap", "Swap")}
+        ${tabBtn("exchanges", "inbox", "Activity", pendingForMe)}${tabBtn("me", "user", "Profile")}
       </div></nav>`;
     bindDeck();
   }
   function tabBtn(id, icon, label, badge) {
-    return `<button class="${tab === id ? "on" : ""}" data-action="tab" data-id="${id}"><b>${icon}</b>${label}${badge ? `<span class="dot">${badge}</span>` : ""}</button>`;
+    return `<button class="${tab === id ? "on" : ""}" data-action="tab" data-id="${id}">${ico(icon, 22)}<span>${label}</span>${badge ? `<span class="dot">${badge}</span>` : ""}</button>`;
   }
   function needsMyAction(e) {
     if (["declined", "cancelled", "completed"].includes(e.status)) return false;
@@ -320,82 +358,82 @@
 
   function landing() {
     return `<div class="landing">
-      <div class="top"><img class="logo" src="assets/logo-peek.png" alt="dibs." /><span class="campus-pill">Campus-only · Verified students</span></div>
-      <div class="landing-grid"><div class="lg-a">
-      <div class="hero-head"><h1>Good things go around.</h1><img class="mascot" src="assets/dibby.jpg" alt="Dibby the capybara, the dibs. mascot" /></div>
-      <p class="pitch">Swap what you don't use. Borrow what you need for about a dollar, from a verified student a few minutes away. Need it? Call dibs.</p>
-      <div class="benefits">
-        <div class="benefit"><b>⇄</b><div><h3>Swap Circles</h3><div class="small muted">AI finds 3-way swaps when a straight trade doesn't exist. Swapping is always free.</div></div></div>
-        <div class="benefit"><b>✦</b><div><h3>Ask, don't search</h3><div class="small muted">"My shirt is wrinkled and I have an interview" finds an iron or steamer nearby.</div></div></div>
-        <div class="benefit"><b>✓</b><div><h3>Trust built in</h3><div class="small muted">.edu-verified, public meetup spots, ratings, return tracking. Items capped at $50.</div></div></div>
-        <div class="benefit"><b>$</b><div><h3>Honest pricing</h3><div class="small muted">Borrow from $1 + $0.49 platform fee. Dibs Club ($1.99/mo) waives it. No listing required to join.</div></div></div>
-      </div>
-      </div><div class="lg-b">
-      <h2>Join your campus</h2>
-      <label class="field"><span>Campus</span><select id="j-campus"><option value="adelphi">Adelphi University · Garden City</option></select></label>
-      <label class="field"><span>Student email</span><input id="j-email" type="email" placeholder="you@adelphi.edu" autocomplete="off" /></label>
-      <button class="btn accent block" data-action="sendCode">Send verification code</button>
-      <p class="tiny muted">Demo: verification is simulated. In production we send a one-time code to the campus email domain.</p>
-      <h2>Or jump into the demo</h2>
-      <div class="list">
-        ${S.users.filter((u) => u.campus !== "distant").map((u) => `<button class="item-row" style="text-align:left" data-action="signin" data-id="${u.id}">${avatar(u, 44)}<div><h3>${esc(u.name)} ${u.plus ? "🍒" : ""}</h3><div class="small muted">${esc(CAMPUSES[u.campus].name)} · verified ✓</div></div></button>`).join("")}
-      </div>
-      </div></div>
+      <header class="top"><img class="logo" src="assets/logo-peek.png" alt="dibs." /><span class="campus-pill">${ico("pin", 14)} Adelphi University</span></header>
+      <div class="landing-grid"><section class="lg-a">
+        <img class="hero-line" src="assets/dibby-line.png" alt="" />
+        <h1 class="display">Good things<br/>go around.</h1>
+        <p class="lede">Borrow what you need for about $1. Swap what you don't, free. Only with verified students on your campus.</p>
+        <ul class="points">
+          <li>${ico("search", 18)} Ask in plain words</li>
+          <li>${ico("swap", 18)} 3-way Swap Circles</li>
+          <li>${ico("check", 18)} .edu verified, public meetups</li>
+        </ul>
+      </section>
+      <section class="lg-b">
+        <h2>Get started</h2>
+        <label class="field"><span>Student email</span><input id="j-email" type="email" placeholder="you@adelphi.edu" autocomplete="off" /></label>
+        <button class="btn accent block" data-action="sendCode">Continue</button>
+        <p class="fine">Demo build: verification is simulated.</p>
+        <div class="divider"><span>or try a demo account</span></div>
+        <div class="demo-users">
+          ${S.users.filter((u) => u.campus !== "distant").map((u) => `<button class="demo-user" data-action="signin" data-id="${u.id}">${avatar(u, 36)}<span>${esc(first(u))}</span></button>`).join("")}
+        </div>
+      </section></div>
     </div>`;
   }
 
   function homeView() {
     const u = me();
+    const circle = findCircles(u.id).find((x) => x.kind === "circle");
     return `<div class="home-grid"><div class="col-a">
-      <div class="hero-head"><h1>Need it?<br/>Call dibs.</h1><img class="mascot sm" src="assets/dibby-search.jpg" alt="" /></div>
-      <form class="need-box" data-submit="search">
-        <input id="need" placeholder="What do you need?" value="${esc(deck.title)}" autocomplete="off" />
-        <button class="btn accent" ${searching ? "disabled" : ""}>${searching ? '<span class="spinner"></span>' : "Find"}</button>
+      <h1>What do you need?</h1>
+      <form class="search" data-submit="search">
+        ${ico("search", 20)}
+        <input id="need" placeholder="Try “wrinkled shirt, interview tomorrow”" value="${esc(deck.title)}" autocomplete="off" />
+        <button class="btn accent" ${searching ? "disabled" : ""}>${searching ? '<span class="spinner"></span>' : "Search"}</button>
       </form>
       <div class="chips">
-        ${["I have an interview tomorrow and my shirt is wrinkled", "laptop dying before my 2pm class", "need a calculator for my stats exam"].map((q) => `<button class="chip" data-action="quick" data-q="${esc(q)}">${esc(q)}</button>`).join("")}
+        ${[["Interview tomorrow, wrinkled shirt", "I have an interview tomorrow and my shirt is wrinkled"], ["Laptop about to die", "laptop dying before my 2pm class"], ["Calculator for an exam", "need a calculator for my stats exam"]].map(([l, q]) => `<button class="chip" data-action="quick" data-q="${esc(q)}">${esc(l)}</button>`).join("")}
       </div>
       </div>
-      <div class="col-b">${deck.items.length || deck.searched ? resultsBlock() : `<div class="desk-empty"><img src="assets/dibby.jpg" alt="" /><h3>Ask for anything</h3><p class="small muted">Try one of the examples. Matches from verified students on your campus show up here.</p></div>`}</div>
+      <div class="col-b">${deck.items.length || deck.searched ? resultsBlock() : `<div class="desk-empty"><img src="assets/dibby-line.png" alt="" /><p>Matches from students near you show up here.</p></div>`}</div>
       <div class="col-c">
-      <button class="have" data-action="list"><div class="icon">📷</div><div><h3>Share something</h3><div class="small muted">Snap it. Share it. AI writes the listing and suggests a fair price in under 30 seconds.</div></div></button>
-      ${(() => { const c = findCircles(u.id).find((x) => x.kind === "circle"); return c ? `<div class="hero-circle"><h3>✨ A 3-way swap is waiting for you</h3><p class="small">Nobody has a direct trade for your stuff, but a Swap Circle works.</p><button class="btn" style="background:#fff;color:#111" data-action="tab" data-id="swap">See my Swap Circle</button></div>` : ""; })()}
+        <div class="quick">
+          <button class="quick-btn" data-action="list">${ico("camera", 20)}<span><b>Share an item</b><small>Photo to listing in seconds</small></span></button>
+          ${circle ? `<button class="quick-btn accent" data-action="tab" data-id="swap">${ico("swap", 20)}<span><b>Swap Circle found</b><small>A 3-way trade gets you what you want</small></span>${ico("arrow", 18)}</button>` : ""}
+        </div>
       </div></div>`;
   }
   function resultsBlock() {
-    const src = deck.source === "ai"
-      ? `<span class="tag ai">✦ Ranked by Claude</span>`
-      : `<span class="tag sim">Keyword match · AI offline</span>`;
     if (!deck.items.length) {
-      return `<div class="empty"><p>Nobody on your campus has listed that yet.</p><button class="btn ghost" data-action="saveNeed">Save this request</button><p class="tiny">We'll show it to lenders on your campus. We never pretend someone owns an item they haven't listed.</p></div>`;
+      return `<div class="empty"><img src="assets/dibby-line.png" alt="" class="empty-ico" /><p><b>Nothing listed for that yet</b></p><button class="btn ghost" data-action="saveNeed">Save request</button></div>`;
     }
-    return `<div class="spread" style="margin-top:18px"><div class="small muted">${deck.interpretation ? esc(deck.interpretation) : "Best matches on your campus"}</div>${src}</div>${deckHtml()}`;
+    const n = deck.items.length;
+    return `<div class="results-head"><span>${n} match${n > 1 ? "es" : ""}${deck.interpretation ? ` · <span class="muted">${esc(deck.interpretation)}</span>` : ""}</span>${deck.source === "ai" ? `<span class="tag ai">${ico("sparkle", 12)} AI</span>` : `<span class="tag sim" title="AI unavailable, using keyword matching">Keyword match</span>`}</div>${deckHtml()}`;
   }
 
   function discoverView() {
     if (!deck.discover) { deck = { items: eligibleItems(me()).map((i) => ({ id: i.id })), idx: 0, discover: true, title: "" }; }
-    return `<h1>Discover</h1><p class="muted small">Swipe right to call dibs, left to skip. Only available items from verified students in your campus cluster.</p>${deckHtml()}`;
+    return `<h1>Discover</h1><p class="sub">Available now, near you.</p>${deckHtml()}`;
   }
 
   function deckHtml() {
     const rest = deck.items.slice(deck.idx);
-    if (!rest.length) return `<div class="empty">You've seen everything for now.<br/><button class="btn ghost" style="margin-top:12px" data-action="resetDeck">Start over</button></div>`;
+    if (!rest.length) return `<div class="empty"><p>You're all caught up.</p><button class="btn ghost" data-action="resetDeck">Start over</button></div>`;
     const cards = rest.slice(0, 2).reverse().map((m, i, arr) => {
       const it = itemById(m.id); const o = user(it.owner); const top = i === arr.length - 1;
       const r = ratingOf(o.id);
-      return `<div class="card ${top ? "top" : "behind"}" data-id="${it.id}">
-        <div class="stamp yes">DIBS!</div><div class="stamp no">SKIP</div>
-        <div class="img" ${imgStyle(it)}>${imgInner(it)}</div>
+      return `<div class="card ${top ? "top" : "behind"} ${it.mode}" data-id="${it.id}">
+        <div class="stamp yes">DIBS</div><div class="stamp no">SKIP</div>
+        <div class="img" ${imgStyle(it)}>${media(it, 96)}<span class="pill-mode">${it.mode === "swap" ? "Swap" : "Borrow"}</span></div>
         <div class="body">
-          <div class="spread"><h3 style="font-size:20px">${esc(it.title)}</h3><strong>${it.mode === "swap" ? "Free swap" : money(it.fee)}</strong></div>
-          <div class="small muted">${it.mode === "swap" ? "Permanent swap" : "for " + durationLabel(it.hours)} · ${esc(o.name.split(" ")[0])} ${r ? "★ " + r : "· new"} · ${esc(CAMPUSES[o.campus].short)}</div>
-          <div class="meta"><span class="tag ${it.mode}">${it.mode === "swap" ? "⇄ Swap" : "Borrow"}</span><span class="tag">${esc(it.category)}</span><span class="tag">✓ Verified</span>${it.aiListed ? '<span class="tag ai">AI-listed</span>' : ""}</div>
-          ${m.reason ? `<div class="reason">✦ ${esc(m.reason)}</div>` : ""}
+          <div class="spread"><h3>${esc(it.title)}</h3><strong class="price-tag">${it.mode === "swap" ? "Free" : money(it.fee)}</strong></div>
+          <div class="meta-line">${it.mode === "swap" ? "Keep it" : durationLabel(it.hours)} · ${esc(first(o))} ${r ? `${ico("star", 12, "star")} ${r}` : ""} · ${esc(CAMPUSES[o.campus].short)}</div>
+          ${m.reason ? `<div class="reason">${ico("sparkle", 13)} ${esc(m.reason)}</div>` : ""}
         </div></div>`;
     }).join("");
     return `<div class="deck">${cards}</div>
-      <div class="deck-actions"><button class="round" data-action="skip" aria-label="Skip">✕</button><button class="round yes" data-action="want" aria-label="Request">♥</button></div>
-      <div class="tiny muted" style="text-align:center">${rest.length} option${rest.length > 1 ? "s" : ""} · nothing is sent until you confirm</div>`;
+      <div class="deck-actions"><button class="round" data-action="skip" aria-label="Skip">${ico("x", 24)}</button><button class="round yes" data-action="want" aria-label="Call dibs">${ico("heart", 24)}</button></div>`;
   }
 
   function bindDeck() {
@@ -423,37 +461,39 @@
     const u = me();
     const circles = findCircles(u.id);
     const mine = swapItemsOf(u.id);
-    return `<div class="hero-head"><h1>Swap</h1><img class="mark" src="assets/mark-share.png" alt="Two capybaras sharing" /></div>
-      <p class="muted">Direct trades rarely line up. Swap Circles fix that: if you want Jordan's book, Jordan wants Priya's headphones, and Priya wants your lamp, everyone gets what they want.</p>
-      <h2>What I want</h2>
-      <form class="need-box" data-submit="addWant"><input id="want" placeholder="e.g. economics textbook" autocomplete="off" /><button class="btn">Add</button></form>
-      <div class="chips">${u.wants.map((w, i) => `<button class="chip" data-action="rmWant" data-i="${i}">${esc(w)} ✕</button>`).join("") || '<span class="small muted">Add things you\'d love to swap for.</span>'}</div>
-      <h2>What I'll swap</h2>
-      <div class="list">${mine.map(itemRow).join("") || '<div class="small muted">Nothing listed for swap yet.</div>'}</div>
-      <button class="have" data-action="list"><div class="icon">＋</div><div><h3>List something to swap</h3><div class="small muted">Photo → AI listing in seconds</div></div></button>
-      <h2>Your matches</h2>
-      ${circles.length ? circles.slice(0, 3).map(circleHtml).join("") : `<div class="banner info">No circle yet. Add a want or list an item, and we'll keep looking across your campus cluster.</div>`}`;
+    return `<div class="page-head"><div><h1>Swap</h1><p class="sub">Always free. When no direct trade exists, we find a 3-way one.</p></div><img class="mark" src="assets/mark-share.png" alt="" /></div>
+      <h2>Matches</h2>
+      ${circles.length ? circles.slice(0, 3).map(circleHtml).join("") : `<div class="empty small"><p>No matches yet. Add what you want below.</p></div>`}
+      <div class="two-col">
+        <section><h2>Looking for</h2>
+          <div class="chips">${u.wants.map((w, i) => `<button class="chip on" data-action="rmWant" data-i="${i}">${esc(w)} ${ico("x", 12)}</button>`).join("")}</div>
+          <form class="search slim" data-submit="addWant"><input id="want" placeholder="Add an item" autocomplete="off" /><button class="btn ghost">Add</button></form>
+        </section>
+        <section><h2>Offering</h2>
+          <div class="list">${mine.map(itemRow).join("")}</div>
+          <button class="add-row" data-action="list">${ico("plus", 18)} Add an item</button>
+        </section>
+      </div>`;
   }
   function itemRow(it) {
-    return `<div class="item-row"><div class="thumb" ${imgStyle(it)}>${imgInner(it)}</div><div style="flex:1"><h3>${esc(it.title)}</h3><div class="small muted">${it.mode === "swap" ? "Swap" : money(it.fee) + " / " + durationLabel(it.hours)} · value ~${money(it.value)} · ${esc(it.status)}</div></div></div>`;
+    return `<div class="item-row"><div class="thumb" ${imgStyle(it)}>${media(it, 24)}</div><div class="grow"><h3>${esc(it.title)}</h3><div class="meta-line">${it.mode === "swap" ? "Swap" : money(it.fee) + " · " + durationLabel(it.hours)}${it.status !== "available" ? " · " + esc(it.status) : ""}</div></div></div>`;
   }
   function circleHtml(c) {
     const legs = c.legs;
     const nodes = legs.map((l) => { const it = itemById(l.item); const f = user(l.from), t = user(l.to);
-      return `<div class="node">${avatar(f)}<div style="flex:1"><div class="small"><b>${esc(f.id === S.me ? "You" : f.name.split(" ")[0])}</b> ${f.id === S.me ? "give" : "gives"} <b>${esc(it.title)}</b></div><div class="tiny muted">to ${esc(t.id === S.me ? "you" : t.name.split(" ")[0])}</div></div><div class="thumb" ${imgStyle(it)}>${imgInner(it)}</div></div>`; }).join('<div class="arrow">↓</div>');
+      return `<div class="node">${avatar(f, 32)}<div class="grow"><div class="small"><b>${esc(f.id === S.me ? "You" : first(f))}</b> → ${esc(t.id === S.me ? "you" : first(t))}</div><div class="meta-line">${esc(it.title)}</div></div><div class="thumb sm" ${imgStyle(it)}>${media(it, 18)}</div></div>`; }).join("");
     const already = S.exchanges.some((e) => !["declined", "cancelled"].includes(e.status) && JSON.stringify(e.legs || []) === JSON.stringify(legs));
-    return `<div class="ex" style="margin-bottom:12px"><div class="spread"><span class="tag ${c.kind === "circle" ? "ai" : "swap"}">${c.kind === "circle" ? "✦ 3-way Swap Circle" : "⇄ Direct swap"}</span><span class="tiny muted">Free · no fees</span></div>
+    return `<div class="circle-card"><div class="spread"><span class="tag ${c.kind === "circle" ? "ai" : "swap"}">${c.kind === "circle" ? "3-way Swap Circle" : "Direct swap"}</span><span class="meta-line">Free</span></div>
       <div class="circle">${nodes}</div>
-      ${already ? `<div class="small muted">Proposed. Check Exchanges.</div>` : `<button class="btn accent block" data-action="proposeCircle" data-c='${esc(JSON.stringify(c))}'>Propose ${c.kind === "circle" ? "circle" : "swap"}</button>`}
-      <div class="tiny muted" style="margin-top:6px">Everyone must accept. Nothing changes hands until all confirm at a public meetup.</div></div>`;
+      ${already ? `<div class="meta-line">Proposed · see Activity</div>` : `<button class="btn accent block" data-action="proposeCircle" data-c='${esc(JSON.stringify(c))}'>Propose ${c.kind === "circle" ? "circle" : "swap"}</button>`}</div>`;
   }
 
   function exchangesView() {
     const mine = S.exchanges.filter((e) => participants(e).includes(S.me));
-    if (!mine.length) return `<h1>Exchanges</h1><div class="empty">No exchanges yet. Find something on Home or Discover.</div>`;
+    if (!mine.length) return `<h1>Activity</h1><div class="empty"><img src="assets/dibby-line.png" alt="" class="empty-ico" /><p>No requests or swaps yet.</p></div>`;
     const open = mine.filter((e) => !["completed", "declined", "cancelled"].includes(e.status));
     const done = mine.filter((e) => ["completed", "declined", "cancelled"].includes(e.status));
-    return `<h1>Exchanges</h1>${open.length ? `<div class="list">${open.map(exHtml).join("")}</div>` : ""}${done.length ? `<h2>History</h2><div class="list">${done.map(exHtml).join("")}</div>` : ""}`;
+    return `<h1>Activity</h1>${open.length ? `<div class="list">${open.map(exHtml).join("")}</div>` : ""}${done.length ? `<h2>Past</h2><div class="list">${done.map(exHtml).join("")}</div>` : ""}`;
   }
 
   function exHtml(e) {
@@ -462,22 +502,22 @@
     const cls = ["declined", "cancelled"].includes(e.status) || e.overdue ? "bad" : e.status === "completed" ? "done" : e.status === "pending" ? "pending" : "active";
     let title, sub;
     if (e.type === "circle") {
-      title = "Swap Circle · " + e.legs.map((l) => user(l.from).name.split(" ")[0]).join(" → ") + " ↺";
-      sub = e.legs.map((l) => `${user(l.from).name.split(" ")[0]} → ${esc(itemById(l.item).title)}`).join(" · ");
+      title = "Swap Circle";
+      sub = e.legs.map((l) => first(user(l.from))).join(" → ") + " → " + first(user(e.legs[0].from));
     } else {
       const it = itemById(e.item); const other = user(e.requester === S.me ? e.owner : e.requester);
-      title = (e.type === "loan" ? "Borrow · " : "Swap · ") + it.title;
-      sub = e.type === "loan" ? `${e.requester === S.me ? "From" : "To"} ${other.name} · ${durationLabel(e.hours)} · ${money(e.fee)} lender fee${e.platformFee ? " + " + money(e.platformFee) + " platform" : " (Dibs Club: no platform fee)"}`
-        : `${e.requester === S.me ? "With" : "From"} ${other.name} · your ${esc(itemById(e.requester === S.me ? e.offered : e.item).title)} for their ${esc(itemById(e.requester === S.me ? e.item : e.offered).title)}`;
+      title = it.title;
+      sub = e.type === "loan" ? `${e.requester === S.me ? "From" : "To"} ${esc(first(other))} · ${durationLabel(e.hours)} · ${money(e.fee + e.platformFee)}`
+        : `Swap with ${esc(first(other))} for your ${esc(itemById(e.requester === S.me ? e.offered : e.item).title)}`;
     }
     const thumbItem = itemById(e.item || e.legs[0].item);
     const rated = S.ratings.some((r) => r.ex === e.id && r.author === S.me);
     return `<div class="ex">
-      <div class="spread"><span class="status ${cls}">${e.overdue ? "Overdue" : LABEL[e.status]}${e.disputed ? " · Reported" : ""}</span><span class="tiny muted">${e.type === "loan" ? "Loan" : e.type === "circle" ? "Circle" : "Swap"}</span></div>
-      <div class="item-row" style="border:0;padding:8px 0 0"><div class="thumb" ${imgStyle(thumbItem)}>${imgInner(thumbItem)}</div><div><h3>${esc(title)}</h3><div class="small muted">${sub}</div></div></div>
-      ${pos >= 0 ? `<div class="steps">${steps.map((_, i) => `<i class="${i <= pos ? "on" : ""}"></i>`).join("")}</div>` : ""}
-      ${e.meetup && !["completed", "cancelled", "declined"].includes(e.status) ? `<div class="banner info">📍 <b>${esc(e.meetup.place)}</b> · ${fmtTime(e.meetup.time)}<div class="tiny">✦ ${esc(e.meetup.why)}. ${e.dueAt ? "Return by " + fmtTime(new Date(e.dueAt).toISOString()) : ""}</div></div>` : ""}
-      ${e.type === "circle" && e.status === "pending" ? `<div class="small muted">Joined: ${participants(e).map((p) => (e.accepts[p] ? "✓ " : "… ") + user(p).name.split(" ")[0]).join(" · ")}</div>` : ""}
+      <div class="ex-top"><div class="thumb" ${imgStyle(thumbItem)}>${media(thumbItem, 22)}</div><div class="grow"><h3>${esc(title)}</h3><div class="meta-line">${sub}</div></div><span class="status ${cls}">${e.overdue ? "Overdue" : LABEL[e.status]}</span></div>
+      ${pos >= 0 && !["completed"].includes(e.status) ? `<div class="steps">${steps.map((_, i) => `<i class="${i <= pos ? "on" : ""}"></i>`).join("")}</div>` : ""}
+      ${e.meetup && !["completed", "cancelled", "declined"].includes(e.status) ? `<div class="meet">${ico("pin", 16)}<div><b>${esc(e.meetup.place)}</b><div class="meta-line">${fmtTime(e.meetup.time)}${e.dueAt ? " · return by " + fmtTime(new Date(e.dueAt).toISOString()) : ""}</div></div></div>` : ""}
+      ${e.type === "circle" && e.status === "pending" ? `<div class="meta-line">${participants(e).map((p) => (e.accepts[p] ? "✓ " : "· ") + first(user(p))).join("  ")}</div>` : ""}
+      ${e.disputed ? `<div class="meta-line bad-text">Issue reported. Support will follow up.</div>` : ""}
       <div class="actions">${exActions(e)}${e.status === "completed" && !rated ? `<button class="btn ghost" data-action="rate" data-id="${e.id}">Rate</button>` : ""}</div>
       ${otherPartyHint(e)}
     </div>`;
@@ -488,11 +528,11 @@
     if (!parts.includes(u)) return "";
     switch (e.status) {
       case "pending":
-        if (e.type === "circle") return e.accepts[u] ? b("cancel", "Withdraw", "ghost") : b("accept", "Join circle", "accent") + b("decline", "No thanks", "ghost");
-        return isOwner ? b("accept", e.type === "swap" ? "Accept swap" : "Accept", "accent") + b("decline", "Decline", "ghost") : b("cancel", "Cancel request", "ghost");
-      case "accepted": return (e.confirms["m_" + u] ? `<span class="small muted">Waiting for others to confirm…</span>` : b("confirmMeetup", "Confirm meetup", "accent")) + b("cancel", "Cancel", "ghost");
-      case "confirmed": return e.confirms["h_" + u] ? `<span class="small muted">Waiting for the other side…</span>` : b("handover", e.type === "loan" ? "Confirm handover" : "Inspected. Complete swap", "good");
-      case "active": return (isOwner ? b("return", "Confirm return", "good") : `<span class="small muted">Enjoy! Return by the deadline.</span>`) + (e.overdue ? "" : b("overdue", "⏩ Demo: pass deadline", "ghost")) + b("report", "Report issue", "bad");
+        if (e.type === "circle") return e.accepts[u] ? b("cancel", "Withdraw", "ghost") : b("accept", "Join", "accent") + b("decline", "Decline", "ghost");
+        return isOwner ? b("accept", "Accept", "accent") + b("decline", "Decline", "ghost") : b("cancel", "Cancel", "ghost");
+      case "accepted": return (e.confirms["m_" + u] ? `<span class="meta-line">Waiting for confirmation</span>` : b("confirmMeetup", "Confirm meetup", "accent")) + b("cancel", "Cancel", "ghost");
+      case "confirmed": return e.confirms["h_" + u] ? `<span class="meta-line">Waiting for the other side</span>` : b("handover", e.type === "loan" ? "Confirm handover" : "Complete swap", "accent");
+      case "active": return (isOwner ? b("return", "Confirm return", "accent") : "") + b("report", "Report", "ghost") + (e.overdue ? "" : `<button class="link" data-action="ex" data-a="overdue" data-id="${e.id}">Demo: pass deadline</button>`);
       default: return "";
     }
   }
@@ -500,24 +540,25 @@
     if (["completed", "declined", "cancelled"].includes(e.status)) return "";
     const waiting = participants(e).filter((p) => p !== S.me && (e.status === "pending" ? (e.type === "circle" ? !e.accepts[p] : p === e.owner) : actionNeeded(e, p)));
     if (!waiting.length) return "";
-    return `<div class="tiny muted" style="margin-top:8px">Demo: ${waiting.map((p) => `<a href="#" data-action="switchTo" data-id="${p}">switch to ${esc(user(p).name.split(" ")[0])}</a>`).join(" or ")} to continue</div>`;
+    return `<div class="demo-hint">Demo · ${waiting.map((p) => `<a href="#" data-action="switchTo" data-id="${p}">continue as ${esc(first(user(p)))}</a>`).join(" or ")}</div>`;
   }
 
   function meView() {
     const u = me(); const r = ratingOf(u.id);
     const listings = S.items.filter((i) => i.owner === u.id);
-    const lent = S.exchanges.filter((e) => e.type === "loan" && e.owner === u.id && e.status === "completed").length;
-    return `<div class="profile-head">${avatar(u, 64)}<div><h2 style="margin:0">${esc(u.name)}</h2><div class="small muted">${esc(CAMPUSES[u.campus].name)} · ✓ verified · ${r ? "★ " + r : "no ratings yet"}</div></div></div>
-      <div class="price"><div class="spread"><b>Campus wallet</b><b>${money(u.wallet)}</b></div><div class="tiny muted">Top up once, borrow many times. One card charge instead of a fee on every $1 loan. <span class="tag sim">Simulated</span></div>
-        <button class="btn ghost" style="margin-top:10px" data-action="topup">+ Add $10</button></div>
-      <div class="price"><div class="spread"><b>Dibs Club ${u.plus ? "🍒" : ""}</b><span>${money(PLUS_PRICE)}/mo</span></div>
-        <div class="tiny muted">Waives the $0.49 platform fee on every loan. Lenders still get their full fee. ${u.plusFree ? "<b>Free month earned by lending.</b>" : ""}</div>
-        <button class="btn ${u.plus ? "ghost" : "accent"}" style="margin-top:10px" data-action="togglePlus">${u.plus ? "Leave Dibs Club (demo)" : "Join Dibs Club (simulated)"}</button></div>
-      <div class="banner good">Lend once, get a month of Dibs Club free. ${u.rewardUsed ? "✓ Earned" : "Not earned yet"} · ${lent} completed lend${lent === 1 ? "" : "s"}</div>
-      <h2>My listings</h2><div class="list">${listings.map(itemRow).join("") || '<div class="small muted">No listings. That\'s fine, you can still borrow.</div>'}</div>
-      <h2>Saved requests</h2><div class="list">${S.needs.filter((n) => n.user === u.id).map((n) => `<div class="item-row"><div class="thumb">🔎</div><div>${esc(n.text)}<div class="tiny muted">Open</div></div></div>`).join("") || '<div class="small muted">None</div>'}</div>
-      <button class="btn ghost block" style="margin-top:28px" data-action="reset">Reset demo data</button>
-      <button class="btn ghost block" style="margin-top:8px" data-action="signout">Sign out</button>`;
+    const needs = S.needs.filter((n) => n.user === u.id);
+    return `<div class="profile-head">${avatar(u, 56)}<div><h2>${esc(u.name)}</h2><div class="meta-line">${esc(CAMPUSES[u.campus].name)} · Verified${r ? ` · ${ico("star", 12, "star")} ${r}` : ""}</div></div></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="meta-line">${ico("wallet", 16)} Wallet <span class="tag sim">Demo</span></div><div class="big">${money(u.wallet)}</div><button class="btn ghost" data-action="topup">Add $10</button></div>
+        <div class="stat"><div class="meta-line">Dibs Club · ${money(PLUS_PRICE)}/mo</div><div class="big">${u.plus ? "Member" : "No platform fees"}</div><button class="btn ${u.plus ? "ghost" : "accent"}" data-action="togglePlus">${u.plus ? "Leave" : "Join"}</button></div>
+      </div>
+      ${u.rewardUsed ? "" : `<p class="note">Lend something once and get a month of Dibs Club free.</p>`}
+      <h2>Listings</h2><div class="list">${listings.map(itemRow).join("") || '<div class="meta-line">Nothing listed yet.</div>'}</div>
+      ${needs.length ? `<h2>Saved requests</h2><div class="list">${needs.map((n) => `<div class="item-row"><div class="thumb">${ico("search", 20)}</div><div class="grow">${esc(n.text)}</div></div>`).join("")}</div>` : ""}
+      <div class="settings">
+        <button class="link" data-action="reset">Reset demo data</button>
+        <button class="link" data-action="signout">Sign out</button>
+      </div>`;
   }
 
   // ---------- Sheets ----------
@@ -530,45 +571,42 @@
     const it = itemById(itemId); const u = me(); const o = user(it.owner);
     if (it.mode === "swap") {
       const mine = swapItemsOf(u.id);
-      sheet(`<h2 style="margin-top:0">Offer a swap for ${esc(it.title)}</h2>
-        <p class="small muted">Permanent exchange with ${esc(o.name)}. Free, no fees. ${esc(o.name.split(" ")[0])} wants: <b>${esc(o.wants.join(", ") || "anything")}</b></p>
+      sheet(`<h2 class="sheet-title">Swap for ${esc(it.title)}</h2>
+        <p class="meta-line">With ${esc(first(o))} · free${o.wants.length ? ` · they're looking for ${esc(o.wants.join(", "))}` : ""}</p>
         ${mine.length ? `<label class="field"><span>You offer</span><select id="offer">${mine.map((m) => `<option value="${m.id}">${esc(m.title)}</option>`).join("")}</select></label>
-        <button class="btn accent block" data-action="sendSwap" data-id="${it.id}">Send swap offer</button>` : `<div class="banner info">List something to swap first. Or check Swap Circles: you might not need a direct trade.</div><button class="btn accent block" data-action="list">List an item</button>`}
-        <button class="btn ghost block" style="margin-top:8px" data-action="closeAndNext">Not now</button>`);
+        <button class="btn accent block" data-action="sendSwap" data-id="${it.id}">Send swap offer</button>` : `<p class="meta-line">Add something to offer first.</p><button class="btn accent block" data-action="list">Add an item</button>`}
+        <button class="btn ghost block" data-action="closeAndNext">Not now</button>`);
       return;
     }
-    if (u.restricted) { sheet(`<h2 style="margin-top:0">Borrowing paused</h2><p>You have an overdue loan. Return it first, then you can borrow again.</p><button class="btn block" data-action="closeSheet">OK</button>`); return; }
+    if (u.restricted) { sheet(`<h2 class="sheet-title">Borrowing paused</h2><p>Return your overdue item to borrow again.</p><button class="btn block" data-action="closeSheet">OK</button>`); return; }
     const opts = [it.hours, 2, 4, 24, 72, 168].filter((v, i, a) => v && a.indexOf(v) === i).sort((a, b) => a - b);
-    sheet(`<h2 style="margin-top:0">Borrow ${esc(it.title)}</h2>
-      <div class="small muted">from ${esc(o.name)} · ✓ verified · ${ratingOf(o.id) ? "★ " + ratingOf(o.id) : "new lender"}</div>
-      <label class="field"><span>For how long?</span><select id="dur" data-change="dur" data-id="${it.id}">${opts.map((h) => `<option value="${h}" ${h === it.hours ? "selected" : ""}>${durationLabel(h)}</option>`).join("")}</select></label>
+    sheet(`<div class="sheet-item"><div class="thumb" ${imgStyle(it)}>${media(it, 24)}</div><div><h2 class="sheet-title">${esc(it.title)}</h2><div class="meta-line">${esc(o.name)} · Verified${ratingOf(o.id) ? " · ★ " + ratingOf(o.id) : ""}</div></div></div>
+      <label class="field"><span>Duration</span><select id="dur" data-change="dur" data-id="${it.id}">${opts.map((h) => `<option value="${h}" ${h === it.hours ? "selected" : ""}>${durationLabel(h)}</option>`).join("")}</select></label>
       <div id="price">${priceHtml(it, it.hours)}</div>
-      <button class="btn accent block" data-action="sendLoan" data-id="${it.id}">Send request</button>
-      <p class="tiny muted">Nothing is charged until handover is confirmed by both of you. Declined or cancelled requests are free. Payments are simulated in this demo.</p>
-      <button class="btn ghost block" data-action="closeAndNext">Not now</button>`);
+      <button class="btn accent block" data-action="sendLoan" data-id="${it.id}">Request</button>
+      <p class="fine center">You're only charged at handover.</p>`);
   }
   function priceHtml(it, hours) {
     const u = me(); const fee = it.fee && hours === it.hours ? it.fee : suggestFee(it.value, hours); const pf = platformFeeFor(u);
     return `<div class="price">
-      <div class="spread"><span>Lender fee (${durationLabel(hours)})</span><span>${money(fee)}</span></div>
-      <div class="spread"><span>Platform fee ${u.plus ? '<span class="tag ai">Dibs Club</span>' : ""}</span><span>${u.plus ? "<s>$0.49</s> $0.00" : money(pf)}</span></div>
+      <div class="spread"><span>Lender fee</span><span>${money(fee)}</span></div>
+      <div class="spread"><span>Service fee${u.plus ? " · Dibs Club" : ""}</span><span>${u.plus ? "<s>$0.49</s> $0.00" : money(pf)}</span></div>
       <div class="spread total"><span>Total</span><span>${money(fee + pf)}</span></div>
-      ${u.plus ? "" : `<div class="tiny muted">Borrow 5+ times a month? Dibs Club (${money(PLUS_PRICE)}/mo) waives the platform fee. Swaps are always free.</div>`}
     </div>`;
   }
 
   function openListing() {
-    sheet(`<h2 style="margin-top:0">Snap it. Share it.</h2>
-      <label class="photo-drop" id="drop"><input type="file" accept="image/*" capture="environment" id="photo" hidden /><div>📷<br/><b>Take or upload a photo</b><br/><span class="small">AI drafts the listing. You confirm everything.</span></div></label>
+    sheet(`<h2 class="sheet-title">Share an item</h2>
+      <label class="photo-drop" id="drop"><input type="file" accept="image/*" capture="environment" id="photo" hidden /><div>${ico("camera", 28)}<br/><b>Add a photo</b><br/><span class="meta-line">We'll draft the listing for you</span></div></label>
       <div id="listing-form"></div>
-      <button class="btn ghost block" style="margin-top:8px" data-action="manualListing">Skip AI. Fill it in myself</button>`);
+      <button class="link center-block" data-action="manualListing">Enter details manually</button>`);
     $("#photo").addEventListener("change", onPhoto);
   }
   async function onPhoto(e) {
     const file = e.target.files[0]; if (!file) return;
     const dataUrl = await downscale(file, 640);
     $("#drop").style.backgroundImage = `url('${dataUrl}')`; $("#drop").innerHTML = "";
-    $("#listing-form").innerHTML = `<p class="muted"><span class="spinner"></span>Claude is looking at your photo…</p>`;
+    $("#listing-form").innerHTML = `<p class="meta-line center"><span class="spinner"></span>Drafting your listing…</p>`;
     let draft, source = "ai";
     try {
       const r = await fetch("/api/listing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: dataUrl.split(",")[1], mediaType: "image/jpeg" }) });
@@ -581,19 +619,19 @@
     const v = Math.min(d.estimated_value_cents || 2000, 99999);
     const lowConf = source === "ai" && d.confidence < 0.6;
     $("#listing-form").innerHTML = `
-      ${source === "ai" ? `<div class="banner good">✦ Drafted by Claude${typeof d.confidence === "number" ? ` · confidence ${Math.round(d.confidence * 100)}%` : ""}. Check everything before publishing.</div>` : `<div class="banner warn">AI unavailable. Manual listing (no AI used).</div>`}
-      ${lowConf ? `<div class="banner warn">Claude isn't sure about this one. Please double-check the title and value.</div>` : ""}
-      ${d.prohibited ? `<div class="banner warn">⚠️ This may not be allowed: ${esc(d.prohibited_reason || "restricted item")}.</div>` : ""}
+      ${source === "ai" ? `<div class="note ai-note">${ico("sparkle", 14)} Drafted by AI. Review before posting.</div>` : (photo ? `<div class="note">AI unavailable. Enter details manually.</div>` : "")}
+      ${lowConf ? `<div class="banner warn">Not sure what this is. Please check the title and value.</div>` : ""}
+      ${d.prohibited ? `<div class="banner warn">This item may not be allowed${d.prohibited_reason ? ": " + esc(d.prohibited_reason) : ""}.</div>` : ""}
       <label class="field"><span>Title</span><input id="l-title" value="${esc(d.title)}" placeholder="e.g. Steam iron" /></label>
       <label class="field"><span>Category</span><select id="l-cat">${CATEGORIES.map((c) => `<option ${c === d.category ? "selected" : ""}>${c}</option>`).join("")}</select></label>
       <label class="field"><span>Description</span><textarea id="l-desc" rows="2">${esc(d.description)}</textarea></label>
-      <div class="row"><label class="field"><span>Condition (you confirm)</span><select id="l-cond"><option>Like new</option><option selected>Good</option><option>Fair</option></select></label>
-      <label class="field"><span>Est. value ($)</span><input id="l-val" type="number" min="1" step="1" value="${(v / 100).toFixed(0)}" data-input="fee" /></label></div>
+      <div class="row"><label class="field"><span>Condition</span><select id="l-cond"><option>Like new</option><option selected>Good</option><option>Fair</option></select></label>
+      <label class="field"><span>Value ($)</span><input id="l-val" type="number" min="1" step="1" value="${(v / 100).toFixed(0)}" data-input="fee" /></label></div>
       <div class="row"><label class="field"><span>Type</span><select id="l-mode" data-change="fee"><option value="borrow">Lend it</option><option value="swap">Swap it</option></select></label>
       <label class="field"><span>Max loan</span><select id="l-hours" data-change="fee">${[2, 4, 24, 72, 168].map((h) => `<option value="${h}" ${h === 24 ? "selected" : ""}>${durationLabel(h)}</option>`).join("")}</select></label></div>
       <div id="fee-box"></div>
       <input type="hidden" id="l-photo" value="${photo ? "1" : ""}" />
-      <button class="btn accent block" data-action="publish">Publish listing</button>`;
+      <button class="btn accent block" data-action="publish">Post</button>`;
     $("#listing-form")._photo = photo;
     $("#listing-form")._ai = source === "ai";
     updateFee();
@@ -602,12 +640,10 @@
     const box = $("#fee-box"); if (!box) return;
     const val = Math.round(parseFloat($("#l-val").value || "0") * 100);
     const mode = $("#l-mode").value; const hours = +$("#l-hours").value;
-    if (val > VALUE_CAP) { box.innerHTML = `<div class="banner warn">Items over $50 can't be listed yet. That's our MVP trust limit.</div>`; return; }
-    if (mode === "swap") { box.innerHTML = `<div class="price small">Swaps are always free. No fees for anyone.</div>`; return; }
+    if (val > VALUE_CAP) { box.innerHTML = `<div class="banner warn">Items over $50 can't be listed yet.</div>`; return; }
+    if (mode === "swap") { box.innerHTML = `<div class="note">Swaps are free.</div>`; return; }
     const fee = suggestFee(val, hours);
-    box.innerHTML = `<div class="price"><div class="spread"><span>Suggested fee for ${durationLabel(hours)}</span><b>${money(fee)}</b></div>
-      <label class="field" style="margin:8px 0 0"><span>Your fee ($), edit if you like</span><input id="l-fee" type="number" step="0.25" min="0.25" value="${(fee / 100).toFixed(2)}" /></label>
-      <div class="tiny muted">How we price: 2.5% of value × √days, $1 minimum, never more than 20% of value. Fair, small, explainable.</div></div>`;
+    box.innerHTML = `<label class="field"><span>Fee ($) <em class="hint" title="2.5% of value × √days, $1 minimum, max 20% of value">Suggested ${money(fee)}</em></span><input id="l-fee" type="number" step="0.25" min="0.25" value="${(fee / 100).toFixed(2)}" /></label>`;
   }
   function publish() {
     const f = $("#listing-form");
@@ -620,7 +656,7 @@
     if (mode === "borrow" && !(fee > 0)) return toast("Enter a fee");
     S.items.unshift({ id: uid("i"), owner: S.me, emoji: "📦", photo: f._photo || null, title, category: $("#l-cat").value, description: $("#l-desc").value.trim(),
       condition: $("#l-cond").value, value: val, mode, fee, hours: mode === "swap" ? 0 : hours, status: "available", aiListed: !!f._ai, tags: [] });
-    save(); closeSheet(); toast("Shared with your campus. Good things go around 🍒"); render();
+    save(); closeSheet(); toast("Posted"); render();
   }
   function downscale(file, max) {
     return new Promise((res, rej) => {
@@ -635,9 +671,9 @@
   function openRate(exId) {
     const e = S.exchanges.find((x) => x.id === exId);
     const others = participants(e).filter((p) => p !== S.me);
-    sheet(`<img class="mark" src="assets/mark-share.png" alt="" style="display:block;margin:0 auto 6px" /><h2 style="margin-top:0;text-align:center">Good things go around. How did it go?</h2><p class="small muted">Rate ${others.map((p) => esc(user(p).name)).join(" & ")}. One rating per exchange.</p>
+    sheet(`<img class="mark center-block" src="assets/mark-share.png" alt="" /><h2 class="sheet-title center">Rate ${others.map((p) => esc(first(user(p)))).join(" & ")}</h2>
       <div class="stars" id="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-action="star" data-n="${n}" class="${n <= 5 ? "on" : ""}">★</button>`).join("")}</div>
-      <label class="field"><span>Comment (optional)</span><input id="r-comment" placeholder="On time, item as described" /></label>
+      <label class="field"><span>Comment</span><input id="r-comment" placeholder="Optional" /></label>
       <button class="btn accent block" data-action="submitRating" data-id="${exId}">Submit</button>`);
     $("#stars").dataset.score = 5;
   }
@@ -665,14 +701,14 @@
       case "resetDeck": deck.idx = 0; render(); break;
       case "closeSheet": closeSheet(); break;
       case "closeAndNext": closeSheet(); nextCard(); break;
-      case "sendLoan": { const h = +$("#dur").value; createLoan(id, h); closeSheet(); deck.idx += 1; toast("Request sent to " + user(itemById(id).owner).name.split(" ")[0]); tab = "exchanges"; render(); break; }
+      case "sendLoan": { const h = +$("#dur").value; createLoan(id, h); closeSheet(); deck.idx += 1; toast("Request sent"); tab = "exchanges"; render(); break; }
       case "sendSwap": { createSwap(id, $("#offer").value); closeSheet(); toast("Swap offer sent"); tab = "exchanges"; render(); break; }
-      case "saveNeed": S.needs.push({ id: uid("n"), user: S.me, text: deck.title, status: "open" }); save(); toast("Saved. Lenders on your campus will see it"); break;
+      case "saveNeed": S.needs.push({ id: uid("n"), user: S.me, text: deck.title, status: "open" }); save(); toast("Request saved"); break;
       case "list": closeSheet(); openListing(); break;
       case "manualListing": listingForm({ title: "", category: "Other", description: "", estimated_value_cents: 2000 }, "fallback", null); break;
       case "publish": publish(); break;
       case "ex": act(id, el.dataset.a); break;
-      case "switchTo": S.me = id; save(); toast("Now viewing as " + user(id).name); render(); break;
+      case "switchTo": S.me = id; save(); toast("Switched to " + first(user(id))); render(); break;
       case "proposeCircle": { const c = JSON.parse(el.dataset.c); createCircle(c); toast(c.kind === "circle" ? "Circle proposed to everyone" : "Swap offered"); tab = "exchanges"; render(); break; }
       case "rmWant": me().wants.splice(+el.dataset.i, 1); save(); render(); break;
       case "rate": openRate(id); break;
@@ -680,7 +716,7 @@
       case "submitRating": {
         const e = S.exchanges.find((x) => x.id === id); const score = +$("#stars").dataset.score;
         participants(e).filter((p) => p !== S.me).forEach((p) => S.ratings.push({ ex: id, author: S.me, recipient: p, score, comment: $("#r-comment").value }));
-        save(); closeSheet(); toast("Thanks! Rating saved"); render(); break;
+        save(); closeSheet(); toast("Thanks for rating"); render(); break;
       }
       case "topup": me().wallet += 1000; save(); toast("Added $10 (simulated)"); render(); break;
       case "togglePlus": { const u = me(); u.plus = !u.plus; if (!u.plus) u.plusFree = false; save(); toast(u.plus ? "Welcome to Dibs Club (simulated). Platform fees waived" : "Left Dibs Club"); render(); break; }
