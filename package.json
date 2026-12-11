@@ -1,0 +1,11 @@
+{
+  "name": "swapcampus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-powered, campus-only swapping and borrowing for verified students.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}
