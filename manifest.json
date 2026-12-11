@@ -1,0 +1,9 @@
+{
+  "name": "dibs. Good things go around.",
+  "short_name": "dibs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCF4EC",
+  "theme_color": "#A51E3A",
+  "icons": [{ "src": "assets/app-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

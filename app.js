@@ -8,7 +8,7 @@
   "use strict";
 
   // ---------- Constants ----------
-  const STORE_KEY = "dibs.v1";
+  const STORE_KEY = "dibs.v2";
   const PLATFORM_FEE = 49;           // cents per paid loan for non-Plus borrowers
   const PLUS_PRICE = 199;            // cents / month
   const VALUE_CAP = 5000;            // $50 item value cap in MVP
@@ -43,17 +43,17 @@
     const item = (id, owner, emoji, title, category, description, value, mode, fee, hours, extra = {}) =>
       ({ id, owner, emoji, photo: null, title, category, description, condition: "Good", value, mode, fee, hours, status: "available", aiListed: false, ...extra });
     const items = [
-      item("i1", "u2", "🧺", "Steam iron", "Dorm essentials", "Compact steam iron, works great on shirts and dresses.", 2500, "borrow", 100, 2, { tags: ["wrinkled", "shirt", "clothes", "press"] }),
-      item("i2", "u3", "🔌", "USB-C 65W laptop charger", "Electronics", "Fits most USB-C laptops (MacBook, Dell, Lenovo).", 3000, "borrow", 100, 4, { tags: ["laptop", "battery", "power"] }),
-      item("i3", "u4", "🧮", "TI-30XS scientific calculator", "Electronics", "Allowed on most exams. Fresh batteries.", 2000, "borrow", 150, 24, { tags: ["exam", "math", "stats"] }),
-      item("i4", "u2", "🫖", "Electric kettle", "Dorm essentials", "1L kettle. Check your hall rules before using.", 3000, "borrow", 200, 72, { tags: ["tea", "coffee", "noodles", "hot water"] }),
-      item("i5", "u2", "📘", "Principles of Economics (Mankiw)", "Textbooks", "8th edition, light highlighting.", 4500, "swap", 0, 0, { tags: ["econ", "economics", "textbook", "book"] }),
-      item("i6", "u1", "💡", "LED desk lamp", "Dorm essentials", "Adjustable arm, three brightness levels.", 2500, "swap", 0, 0, { tags: ["lamp", "light", "desk", "study"] }),
-      item("i7", "u3", "🎧", "Over-ear headphones", "Electronics", "Wired, padded, great for the library.", 4000, "swap", 0, 0, { tags: ["headphones", "music", "audio"] }),
-      item("i8", "u4", "♨️", "Garment steamer", "Dorm essentials", "Handheld steamer, heats in 30 seconds.", 3500, "borrow", 100, 2, { tags: ["wrinkled", "shirt", "clothes", "steam"] }),
+      item("i1", "u2", "🧺", "Steam iron", "Dorm essentials", "Compact steam iron, works great on shirts and dresses.", 2500, "borrow", 100, 2, { photo: "assets/steam-iron.jpg", tags: ["wrinkled", "shirt", "clothes", "press"] }),
+      item("i2", "u3", "🔌", "USB-C 65W laptop charger", "Electronics", "Fits most USB-C laptops (MacBook, Dell, Lenovo).", 3000, "borrow", 100, 4, { photo: "assets/usb-c-charger.jpg", tags: ["laptop", "battery", "power"] }),
+      item("i3", "u4", "🧮", "TI-30XS scientific calculator", "Electronics", "Allowed on most exams. Fresh batteries.", 2000, "borrow", 150, 24, { photo: "assets/calculator.jpg", tags: ["exam", "math", "stats"] }),
+      item("i4", "u2", "🫖", "Electric kettle", "Dorm essentials", "1L kettle. Check your hall rules before using.", 3000, "borrow", 200, 72, { photo: "assets/kettle.jpg", tags: ["tea", "coffee", "noodles", "hot water"] }),
+      item("i5", "u2", "📘", "Principles of Economics (Mankiw)", "Textbooks", "8th edition, light highlighting.", 4500, "swap", 0, 0, { photo: "assets/economics-textbook.jpg", tags: ["econ", "economics", "textbook", "book"] }),
+      item("i6", "u1", "💡", "LED desk lamp", "Dorm essentials", "Adjustable arm, three brightness levels.", 2500, "swap", 0, 0, { photo: "assets/desk-lamp.jpg", tags: ["lamp", "light", "desk", "study"] }),
+      item("i7", "u3", "🎧", "Over-ear headphones", "Electronics", "Wired, padded, great for the library.", 4000, "swap", 0, 0, { photo: "assets/headphones.jpg", tags: ["headphones", "music", "audio"] }),
+      item("i8", "u4", "♨️", "Garment steamer", "Dorm essentials", "Handheld steamer, heats in 30 seconds.", 3500, "borrow", 100, 2, { photo: "assets/garment-steamer.jpg", tags: ["wrinkled", "shirt", "clothes", "steam"] }),
       item("i9", "u1", "🔋", "10,000mAh power bank", "Electronics", "Charges a phone ~2x.", 2500, "borrow", 100, 6, { tags: ["phone", "battery", "charge"] }),
       // Out-of-cluster: must never surface.
-      item("i10", "u5", "🧺", "Travel iron", "Dorm essentials", "Mini travel iron.", 2000, "borrow", 100, 2, { tags: ["wrinkled", "shirt"] }),
+      item("i10", "u5", "🧺", "Travel iron", "Dorm essentials", "Mini travel iron.", 2000, "borrow", 100, 2, { photo: "assets/steam-iron.jpg", tags: ["wrinkled", "shirt"] }),
     ];
     return { users, items, exchanges: [], ratings: [], needs: [], me: null, seq: 100 };
   }
@@ -82,7 +82,7 @@
   function avatar(u, size = 34) {
     return `<div class="avatar" style="background:${u.color};width:${size}px;height:${size}px">${esc(u.initials)}</div>`;
   }
-  function imgStyle(it) { return it.photo ? `style="background-image:url('${it.photo}')"` : ""; }
+  function imgStyle() { return ""; }
   function imgInner(it) { return it.photo ? "" : esc(it.emoji || "📦"); }
   function ratingOf(uid_) {
     const rs = S.ratings.filter((r) => r.recipient === uid_);
@@ -135,7 +135,9 @@
     const pool = eligibleItems(me());
     const payload = pool.map((it) => ({ id: it.id, title: it.title, category: it.category, description: it.description, mode: it.mode, tags: it.tags || [] }));
     try {
-      const r = await fetch("/api/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query, items: payload }) });
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
+      const r = await fetch("/api/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query, items: payload }), signal: ctl.signal });
+      clearTimeout(timer);
       if (!r.ok) throw new Error("ai unavailable");
       const data = await r.json();
       const valid = new Set(pool.map((i) => i.id));
@@ -278,6 +280,7 @@
   let tab = "home";
   let deck = { items: [], idx: 0, title: "", source: "", interpretation: "" };
   let searching = false;
+  let discoverCat = "";
 
   // ---------- Icons (line style, 24px grid) ----------
   const ICON = {
@@ -312,7 +315,7 @@
   const ITEM_ICON = { i1: "shirt", i2: "plug", i3: "calculator", i4: "cup", i5: "book", i6: "lamp", i7: "headphones", i8: "shirt", i9: "battery", i10: "shirt" };
   const CAT_ICON = { "Dorm essentials": "lamp", Textbooks: "book", Electronics: "plug", Other: "box" };
   function itemIcon(it) { return ITEM_ICON[it.id] || CAT_ICON[it.category] || "box"; }
-  function media(it, size) { return it.photo ? "" : ico(itemIcon(it), size, "item-ico"); }
+  function media(it, size) { return ico(itemIcon(it), size, "item-ico") + (it.photo ? `<img class="ph" src="${esc(it.photo)}${it.photo.startsWith("assets/") ? "?v=3" : ""}" alt="${esc(it.title)}" loading="lazy" onerror="this.remove()" />` : ""); }
   const first = (u) => u.name.split(" ")[0];
 
   function render() {
@@ -325,7 +328,7 @@
         <img class="logo" src="assets/logo-peek.png" alt="dibs." />
         <div class="who">
           <span class="campus-pill">${ico("pin", 14)} ${esc(CAMPUSES[u.campus].short)}</span>
-          <label class="switch">${avatar(u, 32)}
+          <label class="switch" title="Switch demo student">${avatar(u, 32)}<span class="switch-name">${esc(first(u))} ${ico("down", 14)}</span>
             <select class="switcher" data-change="switchUser" aria-label="Switch demo user">
               ${S.users.filter((x) => x.campus !== "distant").map((x) => `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}
             </select>
@@ -366,18 +369,19 @@
         <ul class="points">
           <li>${ico("search", 18)} Ask in plain words</li>
           <li>${ico("swap", 18)} 3-way Swap Circles</li>
-          <li>${ico("check", 18)} .edu verified, public meetups</li>
+          <li>${ico("check", 18)} Verified students, public meetups</li>
         </ul>
       </section>
       <section class="lg-b">
         <h2>Get started</h2>
         <label class="field"><span>Student email</span><input id="j-email" type="email" placeholder="you@adelphi.edu" autocomplete="off" /></label>
         <button class="btn accent block" data-action="sendCode">Continue</button>
-        <p class="fine">Demo build: verification is simulated.</p>
+        <p class="fine">Verified .edu sign-up is simulated in this demo.</p>
         <div class="divider"><span>or try a demo account</span></div>
         <div class="demo-users">
           ${S.users.filter((u) => u.campus !== "distant").map((u) => `<button class="demo-user" data-action="signin" data-id="${u.id}">${avatar(u, 36)}<span>${esc(first(u))}</span></button>`).join("")}
         </div>
+        <p class="fine center"><button class="link" data-action="reset">Reset demo data</button></p>
       </section></div>
     </div>`;
   }
@@ -402,6 +406,8 @@
           <button class="quick-btn" data-action="list">${ico("camera", 20)}<span><b>Share an item</b><small>Photo to listing in seconds</small></span></button>
           ${circle ? `<button class="quick-btn accent" data-action="tab" data-id="swap">${ico("swap", 20)}<span><b>Swap Circle found</b><small>A 3-way trade gets you what you want</small></span>${ico("arrow", 18)}</button>` : ""}
         </div>
+        <div class="section-head"><h2>Near you</h2><button class="link" data-action="tab" data-id="discover">See all</button></div>
+        <div class="tiles">${eligibleItems(u).slice(0, 6).map((it) => `<button class="tile" data-action="open" data-id="${it.id}"><div class="tile-img ${it.mode}">${media(it, 40)}</div><div class="tile-body"><b>${esc(it.title)}</b><span>${it.mode === "swap" ? "Swap · free" : money(it.fee) + " · " + durationLabel(it.hours)}</span></div></button>`).join("")}</div>
       </div></div>`;
   }
   function resultsBlock() {
@@ -413,8 +419,8 @@
   }
 
   function discoverView() {
-    if (!deck.discover) { deck = { items: eligibleItems(me()).map((i) => ({ id: i.id })), idx: 0, discover: true, title: "" }; }
-    return `<h1>Discover</h1><p class="sub">Available now, near you.</p>${deckHtml()}`;
+    if (!deck.discover) { deck = { items: eligibleItems(me()).filter((i) => !discoverCat || i.category === discoverCat).map((i) => ({ id: i.id })), idx: 0, discover: true, title: "" }; }
+    return `<h1>Discover</h1><div class="chips">${["All", "Dorm essentials", "Textbooks", "Electronics"].map((c) => `<button class="chip ${(discoverCat || "All") === c ? "on" : ""}" data-action="cat" data-c="${c}">${c}</button>`).join("")}</div>${deckHtml()}`;
   }
 
   function deckHtml() {
@@ -425,15 +431,15 @@
       const r = ratingOf(o.id);
       return `<div class="card ${top ? "top" : "behind"} ${it.mode}" data-id="${it.id}">
         <div class="stamp yes">DIBS</div><div class="stamp no">SKIP</div>
-        <div class="img" ${imgStyle(it)}>${media(it, 96)}<span class="pill-mode">${it.mode === "swap" ? "Swap" : "Borrow"}</span></div>
+        <div class="img" ${imgStyle(it)}>${media(it, 96)}<span class="pill-mode ${it.mode}">${it.mode === "swap" ? "Swap" : "Borrow"}</span></div>
         <div class="body">
           <div class="spread"><h3>${esc(it.title)}</h3><strong class="price-tag">${it.mode === "swap" ? "Free" : money(it.fee)}</strong></div>
-          <div class="meta-line">${it.mode === "swap" ? "Keep it" : durationLabel(it.hours)} · ${esc(first(o))} ${r ? `${ico("star", 12, "star")} ${r}` : ""} · ${esc(CAMPUSES[o.campus].short)}</div>
+          <div class="meta-line">${it.mode === "swap" ? "Keep it" : durationLabel(it.hours)} · ${esc(it.condition || "Good")} · ${esc(first(o))} ${r ? `${ico("star", 12, "star")} ${r}` : ""} · ${esc(CAMPUSES[o.campus].short)}</div>
           ${m.reason ? `<div class="reason">${ico("sparkle", 13)} ${esc(m.reason)}</div>` : ""}
         </div></div>`;
     }).join("");
     return `<div class="deck">${cards}</div>
-      <div class="deck-actions"><button class="round" data-action="skip" aria-label="Skip">${ico("x", 24)}</button><button class="round yes" data-action="want" aria-label="Call dibs">${ico("heart", 24)}</button></div>`;
+      <div class="deck-actions"><button class="round-wrap" data-action="skip"><span class="round">${ico("x", 22)}</span>Skip</button><button class="round-wrap" data-action="want"><span class="round yes">${ico("heart", 22)}</span>Call dibs</button></div>`;
   }
 
   function bindDeck() {
@@ -563,7 +569,7 @@
 
   // ---------- Sheets ----------
   function sheet(html) {
-    $("#sheet-root").innerHTML = `<div class="backdrop" data-action="closeSheet"><div class="sheet" data-stop="1"><div class="grabber"></div>${html}</div></div>`;
+    $("#sheet-root").innerHTML = `<div class="backdrop" data-action="closeSheet"><div class="sheet" data-stop="1" role="dialog" aria-modal="true"><div class="grabber"></div><button class="sheet-x" data-action="closeSheet" aria-label="Close">${ico("x", 18)}</button>${html}</div></div>`;
   }
   function closeSheet() { $("#sheet-root").innerHTML = ""; }
 
@@ -599,12 +605,13 @@
     sheet(`<h2 class="sheet-title">Share an item</h2>
       <label class="photo-drop" id="drop"><input type="file" accept="image/*" capture="environment" id="photo" hidden /><div>${ico("camera", 28)}<br/><b>Add a photo</b><br/><span class="meta-line">We'll draft the listing for you</span></div></label>
       <div id="listing-form"></div>
-      <button class="link center-block" data-action="manualListing">Enter details manually</button>`);
+      <div class="sheet-foot"><button class="link" data-action="manualListing">Enter details manually</button><button class="link" data-action="closeSheet">Cancel</button></div>`);
     $("#photo").addEventListener("change", onPhoto);
   }
   async function onPhoto(e) {
     const file = e.target.files[0]; if (!file) return;
-    const dataUrl = await downscale(file, 640);
+    let dataUrl;
+    try { dataUrl = await downscale(file, 640); } catch (_) { toast("Couldn't read that photo. Try a JPG or PNG."); return; }
     $("#drop").style.backgroundImage = `url('${dataUrl}')`; $("#drop").innerHTML = "";
     $("#listing-form").innerHTML = `<p class="meta-line center"><span class="spinner"></span>Drafting your listing…</p>`;
     let draft, source = "ai";
@@ -682,7 +689,7 @@
   document.addEventListener("click", async (ev) => {
     const el = ev.target.closest("[data-action]");
     if (!el) return;
-    if (el.dataset.action === "closeSheet" && ev.target.closest("[data-stop]") && !el.classList.contains("btn")) return;
+    if (el.dataset.action === "closeSheet" && el.classList.contains("backdrop") && ev.target !== el) return;
     const a = el.dataset.action, id = el.dataset.id;
     if (el.tagName === "A") ev.preventDefault();
     switch (a) {
@@ -697,6 +704,8 @@
       case "tab": tab = id; if (id === "discover") deck = { items: [], idx: 0 }; else if (id === "home" && deck.discover) deck = { items: [], idx: 0, title: "" }; closeSheet(); render(); window.scrollTo(0, 0); break;
       case "quick": $("#need").value = el.dataset.q; runSearch(el.dataset.q); break;
       case "skip": nextCard(); break;
+      case "cat": discoverCat = el.dataset.c === "All" ? "" : el.dataset.c; deck = { items: [], idx: 0 }; render(); break;
+      case "open": openRequest(id); break;
       case "want": { const c = document.querySelector(".card.top"); if (c) openRequest(c.dataset.id); break; }
       case "resetDeck": deck.idx = 0; render(); break;
       case "closeSheet": closeSheet(); break;
@@ -720,7 +729,8 @@
       }
       case "topup": me().wallet += 1000; save(); toast("Added $10 (simulated)"); render(); break;
       case "togglePlus": { const u = me(); u.plus = !u.plus; if (!u.plus) u.plusFree = false; save(); toast(u.plus ? "Welcome to Dibs Club (simulated). Platform fees waived" : "Left Dibs Club"); render(); break; }
-      case "reset": if (confirm("Reset all demo data?")) { S = seed(); save(); deck = { items: [], idx: 0 }; tab = "home"; render(); } break;
+      case "reset": sheet(`<h2 class="sheet-title">Reset demo?</h2><p class="meta-line">Clears wallets, activity and new listings, and restores the demo students.</p><div class="row" style="margin-top:14px"><button class="btn ghost" data-action="closeSheet">Cancel</button><button class="btn accent" data-action="doReset">Reset</button></div>`); break;
+      case "doReset": { const keep = S.me; S = seed(); S.me = keep && S.users.some((x) => x.id === keep) ? keep : null; save(); deck = { items: [], idx: 0 }; tab = "home"; closeSheet(); render(); toast("Demo reset"); break; }
       case "signout": S.me = null; save(); render(); break;
     }
   });
