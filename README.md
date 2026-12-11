@@ -1,5 +1,7 @@
 # dibs. (working name for SwapCampus)
 
+**Live demo: https://dibs-campus.vercel.app** (open on a phone or a narrow browser window)
+
 **Good things go around.** dibs. is an AI-powered, campus-only network where verified students **swap** things they no longer use and **borrow** everyday essentials for about a dollar from someone a few minutes away.
 
 > Hackathon MVP. Payments, email verification and membership are **simulated** and labelled that way in the app. AI features call Claude when an API key is set. Otherwise the app falls back to labelled, deterministic matching and never presents mock output as AI.
