@@ -2,7 +2,7 @@
 
 ## Links
 - **Live app:** https://dibs-campus.vercel.app (best on a phone or a narrow browser window)
-- **GitHub (public, for submission):** https://github.com/HarshThakkar978/swapcampus
+- **GitHub (public, for submission):** https://github.com/HarshThakkar978/dibs
 - **Pitch playbook:** [PITCH.md](PITCH.md) (3-min script, 60-sec video shot list, judge notes, Q&A)
 - **Demo script + tech overview:** [README.md](README.md)
 
@@ -32,7 +32,7 @@ Theme fit & impact 30% · Execution 30% · Originality 20% · Pitch & Q&A 20%. *
 - **Amex judge (senior director, name unverified):** membership economics (Dibs Club pays for itself at about 4 loans a month), micro-payments via wallet, risk controls, students as a valuable first-customer segment.
 
 ## Setup facts
-- Hosting: Vercel project `swapcampus` (auto-deploys on every push to `main`). Login protection is **off**, so the site is public.
+- Hosting: Vercel project `dibs` (auto-deploys on every push to `main`). Login protection is **off**, so the site is public.
 - The `ANTHROPIC_API_KEY` is set in Vercel (all environments). **Never commit it or paste it in chat.**
 - Credits: about **$0.82**, roughly 40–60 AI calls. **Add $5 before rehearsing a lot.**
 - Code: static `index.html` / `styles.css` / `app.js` + Vercel functions `api/search.js`, `api/listing.js`.

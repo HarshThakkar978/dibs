@@ -1,4 +1,4 @@
-/* SwapCampus MVP: a single-file, no-build web app.
+/* dibs. MVP: a single-file, no-build web app.
  * All data lives in localStorage (seeded demo accounts). Payments, email verification
  * and membership are SIMULATED and labelled as such in the UI.
  * AI (search + photo-to-listing) runs server-side in /api/*.js via Claude; if the AI
@@ -8,7 +8,7 @@
   "use strict";
 
   // ---------- Constants ----------
-  const STORE_KEY = "swapcampus.v2";
+  const STORE_KEY = "dibs.v1";
   const PLATFORM_FEE = 49;           // cents per paid loan for non-Plus borrowers
   const PLUS_PRICE = 199;            // cents / month
   const VALUE_CAP = 5000;            // $50 item value cap in MVP
@@ -609,7 +609,7 @@
     const title = $("#l-title").value.trim(); const val = Math.round(parseFloat($("#l-val").value || "0") * 100);
     const mode = $("#l-mode").value; const hours = +$("#l-hours").value;
     if (!title) return toast("Add a title");
-    if (PROHIBITED.test(title + " " + $("#l-desc").value)) return toast("That item isn't allowed on SwapCampus");
+    if (PROHIBITED.test(title + " " + $("#l-desc").value)) return toast("That item isn't allowed on dibs.");
     if (!(val > 0) || val > VALUE_CAP) return toast("Value must be between $1 and $50");
     const fee = mode === "swap" ? 0 : Math.round(parseFloat(($("#l-fee") || {}).value || "1") * 100);
     if (mode === "borrow" && !(fee > 0)) return toast("Enter a fee");

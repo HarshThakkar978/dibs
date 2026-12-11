@@ -1,4 +1,4 @@
-# dibs. (working name for SwapCampus)
+# dibs.
 
 **Live demo: https://dibs-campus.vercel.app** (open on a phone or a narrow browser window)
 
