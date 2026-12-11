@@ -407,7 +407,7 @@
           ${circle ? `<button class="quick-btn accent" data-action="tab" data-id="swap">${ico("swap", 20)}<span><b>Swap Circle found</b><small>A 3-way trade gets you what you want</small></span>${ico("arrow", 18)}</button>` : ""}
         </div>
         <div class="section-head"><h2>Near you</h2><button class="link" data-action="tab" data-id="discover">See all</button></div>
-        <div class="tiles">${eligibleItems(u).slice(0, 6).map((it) => `<button class="tile" data-action="open" data-id="${it.id}"><div class="tile-img ${it.mode}">${media(it, 40)}</div><div class="tile-body"><b>${esc(it.title)}</b><span>${it.mode === "swap" ? "Swap · free" : money(it.fee) + " · " + durationLabel(it.hours)}</span></div></button>`).join("")}</div>
+        <div class="tiles">${eligibleItems(u).slice().sort((x, y) => (y.photo ? 1 : 0) - (x.photo ? 1 : 0)).slice(0, 6).map((it) => `<button class="tile" data-action="open" data-id="${it.id}"><div class="tile-img ${it.mode}">${media(it, 40)}</div><div class="tile-body"><b>${esc(it.title)}</b><span>${it.mode === "swap" ? "Swap · free" : money(it.fee) + " · " + durationLabel(it.hours)}</span></div></button>`).join("")}</div>
       </div></div>`;
   }
   function resultsBlock() {
