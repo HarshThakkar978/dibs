@@ -50,7 +50,7 @@
       item("i5", "u2", "📘", "Principles of Economics (Mankiw)", "Textbooks", "8th edition, light highlighting.", 4500, "swap", 0, 0, { tags: ["econ", "economics", "textbook", "book"] }),
       item("i6", "u1", "💡", "LED desk lamp", "Dorm essentials", "Adjustable arm, three brightness levels.", 2500, "swap", 0, 0, { tags: ["lamp", "light", "desk", "study"] }),
       item("i7", "u3", "🎧", "Over-ear headphones", "Electronics", "Wired, padded, great for the library.", 4000, "swap", 0, 0, { tags: ["headphones", "music", "audio"] }),
-      item("i8", "u4", "🧥", "Garment steamer", "Dorm essentials", "Handheld steamer, heats in 30 seconds.", 3500, "borrow", 100, 2, { tags: ["wrinkled", "shirt", "clothes", "steam"] }),
+      item("i8", "u4", "♨️", "Garment steamer", "Dorm essentials", "Handheld steamer, heats in 30 seconds.", 3500, "borrow", 100, 2, { tags: ["wrinkled", "shirt", "clothes", "steam"] }),
       item("i9", "u1", "🔋", "10,000mAh power bank", "Electronics", "Charges a phone ~2x.", 2500, "borrow", 100, 6, { tags: ["phone", "battery", "charge"] }),
       // Out-of-cluster: must never surface.
       item("i10", "u5", "🧺", "Travel iron", "Dorm essentials", "Mini travel iron.", 2000, "borrow", 100, 2, { tags: ["wrinkled", "shirt"] }),
@@ -286,7 +286,7 @@
     const pendingForMe = S.exchanges.filter((e) => needsMyAction(e)).length;
     app.innerHTML = `
       <div class="top">
-        <div><div class="wordmark">dibs.</div><div class="campus-pill">📍 ${esc(CAMPUSES[u.campus].short)} · Garden City cluster</div></div>
+        <div><img class="logo" src="assets/logo-peek.png" alt="dibs." /><div class="campus-pill">📍 ${esc(CAMPUSES[u.campus].short)} · Garden City cluster</div></div>
         <div class="who">
           <select class="switcher" data-change="switchUser" aria-label="Switch demo user">
             ${S.users.filter((x) => x.campus !== "distant").map((x) => `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${esc(x.name.split(" ")[0])}${x.plus ? " 🍒" : ""}</option>`).join("")}
@@ -295,7 +295,7 @@
         </div>
       </div>
       ${u.restricted ? `<div class="banner warn">⏰ You have an overdue loan. New borrowing is paused until it's returned. Returns and reports still work.</div>` : ""}
-      ${({ home: homeView, discover: discoverView, swap: swapView, exchanges: exchangesView, me: meView }[tab])()}
+      <main class="page page-${tab}">${({ home: homeView, discover: discoverView, swap: swapView, exchanges: exchangesView, me: meView }[tab])()}</main>
       <nav class="tabs"><div class="inner">
         ${tabBtn("home", "⌂", "Home")}${tabBtn("discover", "◎", "Discover")}${tabBtn("swap", "⇄", "Swap")}
         ${tabBtn("exchanges", "☰", "Exchanges", pendingForMe)}${tabBtn("me", "☺", "Me")}
@@ -320,7 +320,8 @@
 
   function landing() {
     return `<div class="landing">
-      <div class="top"><div class="wordmark">dibs.</div><span class="campus-pill">Campus-only · Verified students</span></div>
+      <div class="top"><img class="logo" src="assets/logo-peek.png" alt="dibs." /><span class="campus-pill">Campus-only · Verified students</span></div>
+      <div class="landing-grid"><div class="lg-a">
       <div class="hero-head"><h1>Good things go around.</h1><img class="mascot" src="assets/dibby.jpg" alt="Dibby the capybara, the dibs. mascot" /></div>
       <p class="pitch">Swap what you don't use. Borrow what you need for about a dollar, from a verified student a few minutes away. Need it? Call dibs.</p>
       <div class="benefits">
@@ -329,6 +330,7 @@
         <div class="benefit"><b>✓</b><div><h3>Trust built in</h3><div class="small muted">.edu-verified, public meetup spots, ratings, return tracking. Items capped at $50.</div></div></div>
         <div class="benefit"><b>$</b><div><h3>Honest pricing</h3><div class="small muted">Borrow from $1 + $0.49 platform fee. Dibs Club ($1.99/mo) waives it. No listing required to join.</div></div></div>
       </div>
+      </div><div class="lg-b">
       <h2>Join your campus</h2>
       <label class="field"><span>Campus</span><select id="j-campus"><option value="adelphi">Adelphi University · Garden City</option></select></label>
       <label class="field"><span>Student email</span><input id="j-email" type="email" placeholder="you@adelphi.edu" autocomplete="off" /></label>
@@ -338,12 +340,13 @@
       <div class="list">
         ${S.users.filter((u) => u.campus !== "distant").map((u) => `<button class="item-row" style="text-align:left" data-action="signin" data-id="${u.id}">${avatar(u, 44)}<div><h3>${esc(u.name)} ${u.plus ? "🍒" : ""}</h3><div class="small muted">${esc(CAMPUSES[u.campus].name)} · verified ✓</div></div></button>`).join("")}
       </div>
+      </div></div>
     </div>`;
   }
 
   function homeView() {
     const u = me();
-    return `
+    return `<div class="home-grid"><div class="col-a">
       <div class="hero-head"><h1>Need it?<br/>Call dibs.</h1><img class="mascot sm" src="assets/dibby-search.jpg" alt="" /></div>
       <form class="need-box" data-submit="search">
         <input id="need" placeholder="What do you need?" value="${esc(deck.title)}" autocomplete="off" />
@@ -352,15 +355,17 @@
       <div class="chips">
         ${["I have an interview tomorrow and my shirt is wrinkled", "laptop dying before my 2pm class", "need a calculator for my stats exam"].map((q) => `<button class="chip" data-action="quick" data-q="${esc(q)}">${esc(q)}</button>`).join("")}
       </div>
-      ${deck.items.length || deck.searched ? resultsBlock() : ""}
+      </div>
+      <div class="col-b">${deck.items.length || deck.searched ? resultsBlock() : `<div class="desk-empty"><img src="assets/dibby.jpg" alt="" /><h3>Ask for anything</h3><p class="small muted">Try one of the examples. Matches from verified students on your campus show up here.</p></div>`}</div>
+      <div class="col-c">
       <button class="have" data-action="list"><div class="icon">📷</div><div><h3>Share something</h3><div class="small muted">Snap it. Share it. AI writes the listing and suggests a fair price in under 30 seconds.</div></div></button>
       ${(() => { const c = findCircles(u.id).find((x) => x.kind === "circle"); return c ? `<div class="hero-circle"><h3>✨ A 3-way swap is waiting for you</h3><p class="small">Nobody has a direct trade for your stuff, but a Swap Circle works.</p><button class="btn" style="background:#fff;color:#111" data-action="tab" data-id="swap">See my Swap Circle</button></div>` : ""; })()}
-    `;
+      </div></div>`;
   }
   function resultsBlock() {
     const src = deck.source === "ai"
       ? `<span class="tag ai">✦ Ranked by Claude</span>`
-      : `<span class="tag sim">Offline keyword matching (AI unavailable)</span>`;
+      : `<span class="tag sim">Keyword match · AI offline</span>`;
     if (!deck.items.length) {
       return `<div class="empty"><p>Nobody on your campus has listed that yet.</p><button class="btn ghost" data-action="saveNeed">Save this request</button><p class="tiny">We'll show it to lenders on your campus. We never pretend someone owns an item they haven't listed.</p></div>`;
     }
@@ -418,7 +423,7 @@
     const u = me();
     const circles = findCircles(u.id);
     const mine = swapItemsOf(u.id);
-    return `<h1>Swap</h1>
+    return `<div class="hero-head"><h1>Swap</h1><img class="mark" src="assets/mark-share.png" alt="Two capybaras sharing" /></div>
       <p class="muted">Direct trades rarely line up. Swap Circles fix that: if you want Jordan's book, Jordan wants Priya's headphones, and Priya wants your lamp, everyone gets what they want.</p>
       <h2>What I want</h2>
       <form class="need-box" data-submit="addWant"><input id="want" placeholder="e.g. economics textbook" autocomplete="off" /><button class="btn">Add</button></form>
@@ -502,7 +507,7 @@
     const u = me(); const r = ratingOf(u.id);
     const listings = S.items.filter((i) => i.owner === u.id);
     const lent = S.exchanges.filter((e) => e.type === "loan" && e.owner === u.id && e.status === "completed").length;
-    return `<div class="row" style="margin-top:24px;flex:none">${avatar(u, 64)}<div><h2 style="margin:0">${esc(u.name)}</h2><div class="small muted">${esc(CAMPUSES[u.campus].name)} · ✓ verified · ${r ? "★ " + r : "no ratings yet"}</div></div></div>
+    return `<div class="profile-head">${avatar(u, 64)}<div><h2 style="margin:0">${esc(u.name)}</h2><div class="small muted">${esc(CAMPUSES[u.campus].name)} · ✓ verified · ${r ? "★ " + r : "no ratings yet"}</div></div></div>
       <div class="price"><div class="spread"><b>Campus wallet</b><b>${money(u.wallet)}</b></div><div class="tiny muted">Top up once, borrow many times. One card charge instead of a fee on every $1 loan. <span class="tag sim">Simulated</span></div>
         <button class="btn ghost" style="margin-top:10px" data-action="topup">+ Add $10</button></div>
       <div class="price"><div class="spread"><b>Dibs Club ${u.plus ? "🍒" : ""}</b><span>${money(PLUS_PRICE)}/mo</span></div>
@@ -630,7 +635,7 @@
   function openRate(exId) {
     const e = S.exchanges.find((x) => x.id === exId);
     const others = participants(e).filter((p) => p !== S.me);
-    sheet(`<h2 style="margin-top:0">How did it go?</h2><p class="small muted">Rate ${others.map((p) => esc(user(p).name)).join(" & ")}. One rating per exchange.</p>
+    sheet(`<img class="mark" src="assets/mark-share.png" alt="" style="display:block;margin:0 auto 6px" /><h2 style="margin-top:0;text-align:center">Good things go around. How did it go?</h2><p class="small muted">Rate ${others.map((p) => esc(user(p).name)).join(" & ")}. One rating per exchange.</p>
       <div class="stars" id="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-action="star" data-n="${n}" class="${n <= 5 ? "on" : ""}">★</button>`).join("")}</div>
       <label class="field"><span>Comment (optional)</span><input id="r-comment" placeholder="On time, item as described" /></label>
       <button class="btn accent block" data-action="submitRating" data-id="${exId}">Submit</button>`);

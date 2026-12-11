@@ -147,3 +147,61 @@ p { line-height: 1.5; }
 .landing .mascot { width: 140px; }
 .price { background: #fff8f2; }
 .chip { background: #fff; }
+
+/* ---------- Layout fixes (all sizes) ---------- */
+.results-head { margin-top: 18px; }
+.desk-empty { display: none; }
+.home-grid { display: flex; flex-direction: column; }
+.card .img { min-height: 0; }
+.deck { height: min(470px, 62vh); }
+.item-row h3, .ex h3 { overflow-wrap: anywhere; }
+
+/* ---------- Desktop / laptop ---------- */
+@media (min-width: 900px) {
+  .app { max-width: 1120px; padding: 0 40px 60px; }
+  .top { padding: 18px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  /* Tab bar moves into the header as centered pills */
+  .tabs { position: fixed; top: 18px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: auto;
+          background: transparent; border: 0; backdrop-filter: none; padding: 0; z-index: 12; }
+  .tabs .inner { gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; max-width: none; }
+  .tabs button { flex-direction: row; gap: 6px; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
+  .tabs button b { font-size: 16px; }
+  .tabs button.on { background: var(--accent); color: #fff; }
+  .tabs .dot { position: static; }
+  .toast { bottom: 32px; }
+
+  h1 { font-size: 46px; }
+  .page { max-width: 760px; margin: 0 auto; }
+  .page-home { max-width: none; }
+
+  /* Home: ask on the left, results on the right */
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-areas: "a b" "c b"; column-gap: 56px; align-items: start; }
+  .col-a { grid-area: a; } .col-b { grid-area: b; position: sticky; top: 90px; } .col-c { grid-area: c; }
+  .desk-empty { display: block; text-align: center; background: #fff; border: 1px dashed #e6cfc6; border-radius: 22px; padding: 40px 30px; margin-top: 28px; }
+  .desk-empty img { width: 150px; border-radius: 20px; }
+  .deck { height: 500px; }
+
+  /* Discover: deck centered */
+  .page-discover { max-width: 440px; }
+
+  /* Lists in two columns where it helps */
+  .page-me .list { display: grid; grid-template-columns: 1fr 1fr; }
+
+  /* Landing: two columns */
+  .landing-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; }
+  .landing h1 { font-size: 60px; margin-top: 30px; }
+  .landing .mascot { width: 190px; }
+  .lg-b { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 8px 28px 24px; margin-top: 30px; }
+
+  /* Sheets become centered dialogs */
+  .backdrop { align-items: center; }
+  .sheet { max-width: 520px; border-radius: 26px; }
+  .grabber { display: none; }
+}
+
+/* Logos */
+.logo { height: 46px; width: auto; display: block; }
+.mark { height: 74px; width: auto; flex: none; }
+.profile-head { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+.profile-head .avatar { flex: none; }
+@media (min-width: 900px) { .logo { height: 52px; } .mark { height: 90px; } }
